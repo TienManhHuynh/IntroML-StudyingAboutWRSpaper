@@ -1,0 +1,1 @@
+User requests visual V2 with fewer figures. Same one-page A2 brief and delegated design. Keep V1 intact. Draw qualitative mechanism/drift/cost illustrations as editable native shapes. Only two displayed empirical endpoints, one measured chart, mean/minmax and five traceable runs. Other visuals are explanatory, not empirical data.

@@ -1,0 +1,9 @@
+{
+  "python": "3.12.6",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "numpy": "2.2.5",
+  "git_commit": "325a199c268cf414bbf3187ad42ad9716ea958fa",
+  "dirty": true,
+  "timing_policy": "tracemalloc enabled; 5ms sampled process RSS; load excluded",
+  "scope": "mechanism scaling workload, not full paper reproduction"
+}

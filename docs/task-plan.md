@@ -1,5 +1,12 @@
 # Phân công và tiến độ
 
+## Lab 2 từ 27/11 đến 01/12/2026
+
+Phân công mới do người dùng cung cấp ngày 28/11: TV2/Tùng phụ trách complexity,
+W2 scaling và poster A2. Xem [kế hoạch TV2 Lab 2](TV2/lab2-task-plan.md) và
+[bản phân công gốc](requirements/lab2-task-distribution-2026-11-28.txt).
+Các trạng thái/mốc phía dưới thuộc Lab 1, không dùng làm tiến độ Lab 2.
+
 Khung kế hoạch ban đầu kiểm kê đủ 16 bộ dữ liệu Table 1. Sau khi đo phần cứng thực tế (`8.55 GB` RAM trống so với mức `>10.3 GB` chỉ riêng cho reservoir `K=64` của `kdd2010-algebra` hay `51.88M` mẫu của `criteo`), nhóm thực thi theo chuẩn **Core scope mở rộng (Đợt 1 / Batch 1)**: hoàn tất **8/16 bộ Table 1** + **Label Noise** + **Deviation Band** (`1.275` runs W&B online), và giữ 8 bộ rất lớn cùng Appendix C/E ở trạng thái `planned`. Không sửa bản nguồn yêu cầu.
 
 | Người | Trách nhiệm | Bàn giao & Trạng thái | Slide |

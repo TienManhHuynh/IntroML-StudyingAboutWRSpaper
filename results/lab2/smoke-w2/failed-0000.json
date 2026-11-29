@@ -1,0 +1,1 @@
+{"dataset": "synthetic", "D": 300, "K": 1, "method": "wat", "seed": 42, "predict_every": 1, "samples": 96, "error": "[WinError 5] Access is denied"}

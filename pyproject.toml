@@ -12,6 +12,7 @@ dependencies = ["numpy", "scipy", "scikit-learn", "matplotlib", "wandb", "huggin
 
 [project.optional-dependencies]
 dev = ["pytest"]
+lab2 = ["psutil"]
 
 [tool.setuptools.packages.find]
 where = ["."]

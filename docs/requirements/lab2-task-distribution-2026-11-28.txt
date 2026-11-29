@@ -1,0 +1,70 @@
+2. Phân công 
+Thành viên
+Đầu việc cốt lõi trong 5 ngày
+Sản phẩm bàn giao (Deliverables)
+TV1 — Nguyên (Theory & W1 Lead)
+1. Viết phê bình lý thuyết: Hidden Assumptions + Soundness of Theorems 1–4 + 3 Điểm mạnh (trích dẫn W&B Lab 1) + Weakness #1 (Concept Drift / Stale Reservoir Trap) + Future Direction #1 (Time-Decayed / Drift-Aware WRS).
+2. Code & chạy Thí nghiệm W1 (abrupt & gradual drift trên w8a, sst2 + synthetic Gaussian; so sánh Base vs WAT Standard/Exp vs EMA/Moving Avg; 5 seeds 42–46).
+3. Duyệt học thuật toàn bộ chữ & trích dẫn IEEE trên Poster.
+- docs/critical-analysis/tv1-theory.md
+- experiments/run_drift_analysis.py + tests/test_drift.py
+- results/lab2/drift_summary.csv + 1–2 biểu đồ SVG/PNG 300 DPI
+- W&B runs tag lab2-empirical-demo, weakness-drift
+TV2 — Tùng (Complexity, W2 & Poster Lead)
+1. Viết phê bình lý thuyết: Formulation (survival proxy, exp(s), VZ) + Complexity/Generality + Weakness #2 (RAM O(KD)O(KD)O(KD) & Online Inference Bottleneck O(P⋅KD)O(P \cdot KD)O(P⋅KD)) + Future Direction #2 (Incremental Running-Sum / Sparse Reservoir).
+2. Code & chạy Thí nghiệm W2 (đo peak RAM tracemalloc & wall-clock time theo K∈{1,4,16,64,256}K \in \{1,4,16,64,256\}K∈{1,4,16,64,256}, DDD, tần suất suy luận PPP trên w8a/real-sim + synthetic; so sánh WAT vs Incremental-Sum WAT vs EMA; 5 seeds 42–46).
+3. Chủ trì thiết kế & hoàn thiện poster/poster_a2.pptx (1 slide Portrait A2).
+- docs/critical-analysis/tv2-complexity.md
+- experiments/run_scaling_analysis.py + tests/test_scaling.py
+- results/lab2/scaling_summary.csv + 1–2 biểu đồ SVG/PNG 300 DPI
+- W&B runs tag lab2-empirical-demo, weakness-scaling
+- poster/poster_a2.pptx (bản nộp Moodle)
+TV3 — Tiến Mạnh (Infra, W3, README & QA Lead)
+1. Sáng Ngày 1 (unblock nhóm): Commit slides/summary.pptx, cập nhật trạng thái GĐ1; cập nhật src/evaluation/tracking.py hỗ trợ tag Lab 2 + viết script style plot chung (scripts/plot_lab2_style.py) để biểu đồ cả 3 người đồng bộ màu/font.
+2. Code & chạy Thí nghiệm W3 gọn (Imbalanced 95:5 / 99:1 & Class-clustered stream trên w8a, sst2 đo Balanced Acc / Minority Recall + đối chứng Tuning Validation-only vs Appendix B.2; 5 seeds 42–46).
+3. Cập nhật README.md (bảng mapping W&B Lab 2 + mục Weakness #3), QA 100% số liệu/W&B links trên Poster, chạy pytest & check_repository.py.
+- Commit sạch slides/summary.pptx
+- Cập nhật src/evaluation/tracking.py + scripts/plot_lab2_style.py
+- experiments/run_imbalance_analysis.py + tests/test_imbalance.py
+- results/lab2/run-index.csv + W&B tag weakness-imbalance
+- Cập nhật README.md + docs/project-checklist.md
+
+
+3. Lịch trình chi tiết từng ngày 
+Ngày 1 (27/11) — Chốt hạ tầng & Dàn ý lý thuyết (Unblock toàn đội)
+TV3 (ưu tiên làm trong 3 tiếng đầu):
+Commit bản cuối slides/summary.pptx + cập nhật trạng thái trong docs/project-checklist.md.
+Thêm hỗ trợ tags Lab 2 vào src/evaluation/tracking.py và tạo scripts/plot_lab2_style.py (chuẩn font, bảng màu đồng nhất với Poster) rồi push lên main.
+TV1 & TV2:
+Chốt dàn ý 3 Điểm mạnh + W1 + W2 + 2 Future Directions (đảm bảo mỗi hạn chế phát biểu rõ giả thuyết để đo được).
+Kéo code hạ tầng từ TV3 và bắt đầu viết khung script run_drift_analysis.py (TV1) và run_scaling_analysis.py (TV2).
+Mốc chốt 22:00 Ngày 1: Dàn ý lý thuyết thống nhất; tracking.py đã hỗ trợ tags Lab 2 trên main.
+Ngày 2 (28/11) — Code xong thí nghiệm + Dựng khung Poster A2
+TV1: Hoàn thiện experiments/run_drift_analysis.py + tests/test_drift.py, chạy thử 1 seed xác nhận đường cong suy giảm/phục hồi rõ ràng; hoàn thiện docs/critical-analysis/tv1-theory.md.
+TV2: Hoàn thiện experiments/run_scaling_analysis.py + tests/test_scaling.py, chạy thử 1 seed kiểm tra tracemalloc & latency; tạo sẵn file poster/poster_a2.pptx khổ Portrait A2 (420×594 mm) gồm Header, khối 3 Strengths, sơ đồ lý thuyết W1/W2 và khung chờ biểu đồ.
+TV3: Hoàn thiện experiments/run_imbalance_analysis.py + tests/test_imbalance.py, chạy thử 1 seed; review nhanh PR của TV1 & TV2 để đảm bảo không lỗi seed/W&B.
+Mốc chốt 22:00 Ngày 2: Cả 3 script chạy thông 1 seed + unit tests pass; đã có khung Poster A2.
+Ngày 3 (29/11) — Chạy full 5 seeds, Sync W&B & ĐÓNG BĂNG THỰC NGHIỆM
+Sáng – Chiều (cả 3 người):
+Chạy full 5 seeds (42–46) cho W1 (TV1), W2 (TV2), W3 (TV3), sync toàn bộ lên public W&B project wrs-reproduction-group8 (tag lab2-empirical-demo).
+Xuất CSV tổng hợp và vẽ biểu đồ cuối bằng scripts/plot_lab2_style.py (SVG hoặc PNG 300 DPI, có trục/legend/error bar rõ ràng).
+Tối 20:00 (Họp nhóm 30 phút — HARD FREEZE):
+Đối chiếu kết quả W1, W2, W3 → chốt cứng 2 trục có tín hiệu thuyết phục nhất đưa lên Poster A2, trục còn lại chốt đưa vào README.md.
+Bàn giao toàn bộ biểu đồ + đoạn text ngắn (mỗi khối ≤ 60–80 từ) + danh sách W&B Run URLs cho TV2.
+Mốc chốt 23:00 Ngày 3: 100% runs Lab 2 online công khai trên W&B; không mở thêm thí nghiệm mới sau mốc này.
+Ngày 4 (30/11) — Hoàn thiện Poster A2 & Cập nhật README.md
+TV2: Lắp ráp hoàn chỉnh poster/poster_a2.pptx (chèn biểu đồ 300 DPI/SVG, điền mã/link W&B hoặc QR code ngay dưới mỗi biểu đồ, định dạng trích dẫn IEEE ở chân poster, cân chỉnh lưới không chồng chữ).
+TV1: Review toàn bộ lập luận, công thức, ký hiệu, trích dẫn IEEE trên bản nháp Poster của TV2; tinh gọn câu chữ để đọc trực quan (tránh thành đoạn văn dài).
+TV3:
+Cập nhật README.md: thêm bảng ánh xạ Experiment → Script → Public W&B Run URLs → Kết quả 1 dòng cho Lab 2, và viết mục trình bày Điểm yếu thứ 3 kèm bằng chứng & W&B runs.
+Tổng hợp results/lab2/run-index.csv, chạy python -m pytest và python scripts/check_repository.py.
+Mốc chốt 22:00 Ngày 4: Có bản poster/poster_a2.pptx hoàn chỉnh 95% và README.md đầy đủ.
+Ngày 5 (01/12) — QA chéo, Nộp Moodle
+Sáng (QA cứng — bắt buộc kiểm tra đủ 6 mục):
+TV3 mở từng link W&B trên Poster ở trình duyệt ẩn danh và đối chiếu từng con số khớp 100%.
+Kiểm tra poster/poster_a2.pptx: đúng 1 slide, kích thước Portrait A2 (420×594 mm), không có hình chụp/copy từ paper.
+Xuất thử PDF khổ A2 từ poster_a2.pptx, phóng to 100% kiểm tra chữ mờ, tràn lề, overlap; TV2 chỉnh sửa lần cuối.
+Chạy python -m pytest và python scripts/check_repository.py pass 100%, merge sạch về main.
+Chiều (trước deadline ít nhất 3 tiếng): Nộp 1 file poster/poster_a2.pptx lên Moodle và kiểm tra lại file đã tải lên không bị lỗi.
+Tối (45 phút — Luyện Poster Workshop): Cả 3 tập thuyết trình 5 phút trực tiếp trên Poster và hỏi vặn chéo vai (Nguyên giải thích W2/W3, Tùng giải thích W1/Theorem 1–4, Mạnh giải thích Theory/Algorithm 1) để đảm bảo mọi thành viên đều bảo vệ được toàn bộ đồ án trước giảng viên.
+

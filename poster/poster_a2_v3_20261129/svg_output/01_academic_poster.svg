@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1587.40157480315" height="2245.03937007874" viewBox="0 0 1587.40157480315 2245.03937007874" font-family="Be Vietnam Pro" data-pptx-page-role="content">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0,0 10,5 0,10" fill="#123A61"/></marker></defs>
+<rect id="background" data-pptx-role="background" width="1587.40157480315" height="2245.03937007874" fill="#FFFFFF"/>
+<rect id="masthead" data-pptx-role="decoration" width="1587.40157480315" height="260" fill="#123A61"/>
+<g id="header" data-pptx-bounds="64 25 1459 229">
+<text x="64" y="55" font-size="18" fill="#B9DAF4" font-weight="700">
+<tspan x="64" y="55">NHẬP MÔN HỌC MÁY  /  24TNT1 · NHÓM 8</tspan>
+</text>
+<text x="64" y="132" font-size="62" fill="#FFFFFF" font-weight="700">
+<tspan x="64" y="132">Ổn định học trực tuyến</tspan>
+<tspan x="64" y="208">bằng lấy mẫu hồ chứa</tspan>
+</text>
+<text x="66" y="247" font-size="18" fill="#D9E9F5" font-weight="400">
+<tspan x="66" y="247">Nguyên 24122044 · Tùng 24122056 · Tiến Mạnh 24122042</tspan>
+</text>
+</g>
+<g id="status" data-pptx-bounds="64 280 1459 48">
+<circle cx="76" cy="300" r="6" fill="#B57716"/>
+<text x="96" y="308" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="96" y="308">BẢN NHÁP THIẾT KẾ  ·  Bằng chứng Lab 1 có sẵn; thực nghiệm Lab 2 chưa đầy đủ.</tspan>
+</text>
+</g>
+<g id="context" data-pptx-bounds="64 360 440 430">
+<rect x="64" y="360" width="440" height="52" rx="5" fill="#E8F1F9"/>
+<text x="80" y="396" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="80" y="396">01  Bối cảnh</tspan>
+</text>
+<text x="80" y="458" font-size="26" fill="#20394D" font-weight="400">
+<tspan x="80" y="458">Một mẫu nhiễu có thể làm</tspan>
+<tspan x="80" y="495">PAC/FSOL cập nhật mạnh.</tspan>
+<tspan x="80" y="532">Nếu luồng dừng ngay sau đó,</tspan>
+<tspan x="80" y="569">nghiệm cuối có thể dự đoán</tspan>
+<tspan x="80" y="606">kém hơn các nghiệm trước.</tspan>
+</text>
+<text x="80" y="691" font-size="26" fill="#123A61" font-weight="700">
+<tspan x="80" y="691">Mục tiêu của WAT</tspan>
+</text>
+<text x="80" y="737" font-size="26" fill="#20394D" font-weight="400">
+<tspan x="80" y="737">Tận dụng lịch sử nghiệm tốt</tspan>
+<tspan x="80" y="774">với một bộ nhớ hữu hạn.</tspan>
+</text>
+</g>
+<g id="method" data-pptx-bounds="560 360 963 430">
+<rect x="560" y="360" width="963" height="52" rx="5" fill="#E8F1F9"/>
+<text x="576" y="396" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="576" y="396">02  Cơ chế WAT</tspan>
+</text>
+<text x="590" y="465" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="590" y="465">Luồng mẫu</tspan>
+</text>
+<circle cx="602" cy="501" r="7" fill="#9FB4C4"/>
+<circle cx="628" cy="501" r="7" fill="#008577"/>
+<circle cx="654" cy="501" r="7" fill="#008577"/>
+<circle cx="680" cy="501" r="7" fill="#9FB4C4"/>
+<circle cx="602" cy="527" r="7" fill="#008577"/>
+<circle cx="628" cy="527" r="7" fill="#008577"/>
+<circle cx="654" cy="527" r="7" fill="#9FB4C4"/>
+<circle cx="680" cy="527" r="7" fill="#008577"/>
+<circle cx="602" cy="553" r="7" fill="#008577"/>
+<circle cx="628" cy="553" r="7" fill="#9FB4C4"/>
+<circle cx="654" cy="553" r="7" fill="#008577"/>
+<circle cx="680" cy="553" r="7" fill="#008577"/>
+<line x1="719" y1="529" x2="774" y2="529" stroke="#123A61" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="798" y="480" width="195" height="105" rx="8" fill="#F2F6FA" stroke="#237BC3" stroke-width="2"/>
+<text x="825" y="524" font-size="26" fill="#123A61" font-weight="700">
+<tspan x="825" y="524">PAC / FSOL</tspan>
+<tspan x="825" y="561">w hiện tại</tspan>
+</text>
+<line x1="1002" y1="529" x2="1126" y2="529" stroke="#123A61" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1152" y="455" width="327" height="178" rx="8" fill="#F4F8FA" stroke="#237BC3" stroke-width="2"/>
+<text x="1168" y="491" font-size="21" fill="#123A61" font-weight="700">
+<tspan x="1168" y="491">Hồ chứa tối đa K nghiệm</tspan>
+</text>
+<rect x="1170" y="509" width="290" height="45" rx="6" fill="#EBF6F3" stroke="#008577" stroke-width="2"/>
+<text x="1182" y="540" font-size="26" fill="#008577" font-weight="700">
+<tspan x="1182" y="540">w₁</tspan>
+</text>
+<rect x="1378" y="522" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1395" y="522" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1412" y="522" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1429" y="522" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1170" y="565" width="290" height="45" rx="6" fill="#EBF6F3" stroke="#008577" stroke-width="2"/>
+<text x="1182" y="596" font-size="26" fill="#008577" font-weight="700">
+<tspan x="1182" y="596">w₂</tspan>
+</text>
+<rect x="1378" y="578" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1395" y="578" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1412" y="578" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1429" y="578" width="10" height="18" rx="0" fill="#008577"/>
+<line x1="1315" y1="641" x2="1315" y2="670" stroke="#123A61" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1182" y="688" width="285" height="57" rx="8" fill="#DDF0EB" stroke="#008577" stroke-width="2"/>
+<text x="1204" y="726" font-size="26" fill="#008577" font-weight="700">
+<tspan x="1204" y="726">Vector tổng hợp</tspan>
+</text>
+<line x1="1062" y1="544" x2="1062" y2="654" stroke="#546B7C" stroke-width="2.5"/>
+<text x="607" y="689" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="607" y="689">Chụp w cũ trước cập nhật.</tspan>
+<tspan x="607" y="720">Ưu tiên nghiệm có nhiều bước</tspan>
+<tspan x="607" y="751">không cần cập nhật liên tiếp.</tspan>
+</text>
+<text x="1005" y="778" font-size="18" fill="#546B7C" font-weight="400">
+<tspan x="1005" y="778">Lấy mẫu ngẫu nhiên, có trọng số. [1]</tspan>
+</text>
+</g>
+<g id="strengths" data-pptx-bounds="64 835 440 450">
+<rect x="64" y="835" width="440" height="450" rx="8" fill="#F0F5F9"/>
+<rect x="64" y="837" width="440" height="52" rx="5" fill="#E8F1F9"/>
+<text x="80" y="873" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="80" y="873">03  Điểm mạnh</tspan>
+</text>
+<circle cx="91" cy="926" r="13" fill="#237BC3"/>
+<text x="86" y="932" font-size="18" fill="#FFFFFF" font-weight="700">
+<tspan x="86" y="932">1</tspan>
+</text>
+<text x="118" y="932" font-size="26" fill="#123A61" font-weight="700">
+<tspan x="118" y="932">Tín hiệu có sẵn</tspan>
+</text>
+<text x="80" y="974" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="80" y="974">Không cần tập xác thực riêng</tspan>
+<tspan x="80" y="1005">để chấm từng nghiệm.</tspan>
+</text>
+<circle cx="91" cy="1051" r="13" fill="#237BC3"/>
+<text x="86" y="1057" font-size="18" fill="#FFFFFF" font-weight="700">
+<tspan x="86" y="1057">2</tspan>
+</text>
+<text x="118" y="1057" font-size="26" fill="#123A61" font-weight="700">
+<tspan x="118" y="1057">Chặn theo độ dài luồng</tspan>
+</text>
+<text x="80" y="1099" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="80" y="1099">Giữ tối đa K vector; bộ nhớ</tspan>
+<tspan x="80" y="1130">vẫn phụ thuộc K và D.</tspan>
+</text>
+<circle cx="91" cy="1176" r="13" fill="#237BC3"/>
+<text x="86" y="1182" font-size="18" fill="#FFFFFF" font-weight="700">
+<tspan x="86" y="1182">3</tspan>
+</text>
+<text x="118" y="1182" font-size="26" fill="#123A61" font-weight="700">
+<tspan x="118" y="1182">Một bộ dự đoán cuối</tspan>
+</text>
+<text x="80" y="1224" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="80" y="1224">Sau tổng hợp, suy luận chỉ</tspan>
+<tspan x="80" y="1255">dùng một vector trọng số.</tspan>
+</text>
+</g>
+<g id="evidence" data-pptx-bounds="560 835 963 450">
+<rect x="560" y="837" width="963" height="52" rx="5" fill="#E8F1F9"/>
+<text x="576" y="873" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="576" y="873">04  Bằng chứng Lab 1</tspan>
+</text>
+<text x="578" y="930" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="578" y="930">W8A · 30% nhiễu nhãn train · tập test sạch</tspan>
+</text>
+<image href="../images/w8a-comparison.png" x="576" y="956" width="931" height="282" preserveAspectRatio="xMidYMid meet"/>
+<text x="578" y="1267" font-size="18" fill="#546B7C" font-weight="400">
+<tspan x="578" y="1267">Mean và min/max, 5 seeds. W&amp;B:</tspan>
+</text>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o"><text x="1055" y="1267" font-size="18" fill="#008577" text-decoration="underline">42</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ee27xbes"><text x="1133" y="1267" font-size="18" fill="#008577" text-decoration="underline">43</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/2fggi7d1"><text x="1211" y="1267" font-size="18" fill="#008577" text-decoration="underline">44</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ktsbwxb6"><text x="1289" y="1267" font-size="18" fill="#008577" text-decoration="underline">45</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ybeulev2"><text x="1367" y="1267" font-size="18" fill="#008577" text-decoration="underline">46</text></a>
+</g>
+<g id="drift" data-pptx-bounds="64 1330 708 588">
+<rect x="64" y="1330" width="708" height="52" rx="5" fill="#E8F1F9"/>
+<text x="80" y="1366" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="80" y="1366">05  W1 · Survival có thể lỗi thời</tspan>
+</text>
+<text x="87" y="1433" font-size="21" fill="#008577" font-weight="700">
+<tspan x="87" y="1433">Trước đổi phân phối</tspan>
+</text>
+<text x="440" y="1433" font-size="21" fill="#B57716" font-weight="700">
+<tspan x="440" y="1433">Sau đổi phân phối</tspan>
+</text>
+<circle cx="112" cy="1481" r="10" fill="#008577"/>
+<circle cx="220" cy="1508" r="10" fill="#B57716"/>
+<circle cx="141" cy="1499" r="10" fill="#008577"/>
+<circle cx="249" cy="1526" r="10" fill="#B57716"/>
+<circle cx="172" cy="1469" r="10" fill="#008577"/>
+<circle cx="280" cy="1496" r="10" fill="#B57716"/>
+<circle cx="132" cy="1540" r="10" fill="#008577"/>
+<circle cx="240" cy="1567" r="10" fill="#B57716"/>
+<circle cx="187" cy="1524" r="10" fill="#008577"/>
+<circle cx="295" cy="1551" r="10" fill="#B57716"/>
+<line x1="207" y1="1460" x2="207" y2="1608" stroke="#546B7C" stroke-width="2.5" stroke-dasharray="7,6"/>
+<circle cx="467" cy="1481" r="10" fill="#B57716"/>
+<circle cx="575" cy="1508" r="10" fill="#008577"/>
+<circle cx="496" cy="1499" r="10" fill="#B57716"/>
+<circle cx="604" cy="1526" r="10" fill="#008577"/>
+<circle cx="527" cy="1469" r="10" fill="#B57716"/>
+<circle cx="635" cy="1496" r="10" fill="#008577"/>
+<circle cx="487" cy="1540" r="10" fill="#B57716"/>
+<circle cx="595" cy="1567" r="10" fill="#008577"/>
+<circle cx="542" cy="1524" r="10" fill="#B57716"/>
+<circle cx="650" cy="1551" r="10" fill="#008577"/>
+<line x1="562" y1="1460" x2="562" y2="1608" stroke="#546B7C" stroke-width="2.5" stroke-dasharray="7,6"/>
+<line x1="348" y1="1530" x2="418" y2="1530" stroke="#123A61" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="82" y="1665" font-size="18" fill="#546B7C" font-weight="400">
+<tspan x="82" y="1665">Minh họa: model giữ nguyên, dữ liệu đã đổi.</tspan>
+</text>
+<text x="80" y="1720" font-size="26" fill="#20394D" font-weight="400">
+<tspan x="80" y="1720">Cận lý thuyết cần luồng i.i.d. [1]</tspan>
+<tspan x="80" y="1757">Survival đo chất lượng trong quá khứ;</tspan>
+<tspan x="80" y="1794">nghiệm cũ có thể không còn phù hợp.</tspan>
+</text>
+<rect x="80" y="1845" width="676" height="71" rx="6" fill="#EBF6F3"/>
+<text x="94" y="1873" font-size="21" fill="#008577" font-weight="700">
+<tspan x="94" y="1873">Hướng 1: time-decayed / drift-aware WRS.</tspan>
+<tspan x="94" y="1902">Cần evidence abrupt/gradual drift.</tspan>
+</text>
+</g>
+<g id="scaling" data-pptx-bounds="815 1330 708 588">
+<rect x="815" y="1330" width="708" height="52" rx="5" fill="#E8F1F9"/>
+<text x="831" y="1366" font-size="30" fill="#123A61" font-weight="700">
+<tspan x="831" y="1366">W2 · Chi phí khi đọc thường xuyên</tspan>
+</text>
+<text x="841" y="1433" font-size="21" fill="#546B7C" font-weight="700">
+<tspan x="841" y="1433">Gộp lại K vector</tspan>
+</text>
+<text x="1226" y="1433" font-size="21" fill="#008577" font-weight="700">
+<tspan x="1226" y="1433">Running-sum</tspan>
+</text>
+<rect x="850" y="1473" width="230" height="45" rx="6" fill="#EBF6F3" stroke="#546B7C" stroke-width="2"/>
+<text x="862" y="1504" font-size="26" fill="#546B7C" font-weight="700">
+<tspan x="862" y="1504">w</tspan>
+</text>
+<rect x="998" y="1486" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1015" y="1486" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1032" y="1486" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1049" y="1486" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="858" y="1512" width="230" height="45" rx="6" fill="#EBF6F3" stroke="#546B7C" stroke-width="2"/>
+<text x="870" y="1543" font-size="26" fill="#546B7C" font-weight="700">
+<tspan x="870" y="1543">w</tspan>
+</text>
+<rect x="1006" y="1525" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1023" y="1525" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1040" y="1525" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1057" y="1525" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="866" y="1551" width="230" height="45" rx="6" fill="#EBF6F3" stroke="#546B7C" stroke-width="2"/>
+<text x="878" y="1582" font-size="26" fill="#546B7C" font-weight="700">
+<tspan x="878" y="1582">w</tspan>
+</text>
+<rect x="1014" y="1564" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1031" y="1564" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1048" y="1564" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1065" y="1564" width="10" height="18" rx="0" fill="#546B7C"/>
+<rect x="1228" y="1518" width="255" height="45" rx="6" fill="#EBF6F3" stroke="#008577" stroke-width="2"/>
+<text x="1240" y="1549" font-size="26" fill="#008577" font-weight="700">
+<tspan x="1240" y="1549">tổng</tspan>
+</text>
+<rect x="1401" y="1531" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1418" y="1531" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1435" y="1531" width="10" height="18" rx="0" fill="#008577"/>
+<rect x="1452" y="1531" width="10" height="18" rx="0" fill="#008577"/>
+<line x1="1160" y1="1462" x2="1160" y2="1620" stroke="#D4E0E8" stroke-width="2.5"/>
+<text x="853" y="1665" font-size="21" fill="#546B7C" font-weight="400">
+<tspan x="853" y="1665">O(KD) mỗi lần gộp</tspan>
+</text>
+<text x="1230" y="1665" font-size="21" fill="#008577" font-weight="400">
+<tspan x="1230" y="1665">O(D) mỗi lần đọc</tspan>
+</text>
+<text x="831" y="1720" font-size="26" fill="#20394D" font-weight="400">
+<tspan x="831" y="1720">Giữ vector đặc tốn O(KD) bộ nhớ.</tspan>
+<tspan x="831" y="1757">Gộp lại P lần tốn O(PKD).</tspan>
+<tspan x="831" y="1794">Đây là chi phí của cách hiện thực.</tspan>
+</text>
+<rect x="831" y="1845" width="676" height="71" rx="6" fill="#EBF6F3"/>
+<text x="845" y="1873" font-size="21" fill="#008577" font-weight="700">
+<tspan x="845" y="1873">Hướng 2: duy trì tổng khi thay nghiệm.</tspan>
+<tspan x="845" y="1902">Simple Average; thêm bộ nhớ O(D).</tspan>
+</text>
+</g>
+<rect id="conclusion-field" data-pptx-role="decoration" x="64" y="1960" width="1459" height="126" fill="#123A61" rx="8"/>
+<g id="conclusion" data-pptx-bounds="82 1978 1423 101">
+<text x="88" y="2013" font-size="30" fill="#FFFFFF" font-weight="700">
+<tspan x="88" y="2013">06  Thông điệp chính</tspan>
+</text>
+<text x="88" y="2061" font-size="26" fill="#E2EFF8" font-weight="400">
+<tspan x="88" y="2061">WAT có lợi khi nghiệm cũ còn phù hợp; chi phí suy luận phụ thuộc cách tổng hợp.</tspan>
+</text>
+</g>
+<g id="references" data-pptx-bounds="64 2120 1459 110">
+<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/38d88c3296eafb09d3971d091a19cf6b-Abstract-Conference.html"><text x="64" y="2145" font-size="18" fill="#008577" text-decoration="underline">[1] Wu et al., “Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling,”</text></a>
+<text x="64" y="2177" font-size="18" fill="#546B7C" font-weight="400">
+<tspan x="64" y="2177">NeurIPS, 2024, Algorithm 1, §§3–5.  [E] K=64, Standard/Simple; nguồn W&amp;B theo seed ở mục 04.</tspan>
+</text>
+<text x="64" y="2208" font-size="18" fill="#546B7C" font-weight="400">
+<tspan x="64" y="2208">P: số lần tổng hợp. Sơ đồ là minh họa lý thuyết; evidence W1/W2 Lab 2 đang chờ bổ sung.</tspan>
+</text>
+</g>
+</svg>

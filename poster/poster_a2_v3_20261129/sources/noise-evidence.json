@@ -1,0 +1,82 @@
+[
+  {
+    "noise": 0.0,
+    "base": 97.95881624845279,
+    "wat": 98.22662315742095,
+    "base_min": 97.60324068864634,
+    "base_max": 98.39090806796445,
+    "wat_min": 98.03083155170474,
+    "wat_max": 98.35152469899853,
+    "urls": [
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ppvpoop9",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/5vk6t5dk",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/a3jp5mnq",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/1n66c6ue",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/erwc4rnm"
+    ]
+  },
+  {
+    "noise": 0.05,
+    "base": 91.27152019804208,
+    "wat": 97.99819961741869,
+    "base_min": 86.09767075503545,
+    "base_max": 94.65511421177,
+    "wat_min": 97.73264318667717,
+    "wat_max": 98.21649600540114,
+    "urls": [
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/xm8ayfwc",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/38eqvn32",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/aakoh6os",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/zwcwzig2",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/kbyfe8q5"
+    ]
+  },
+  {
+    "noise": 0.1,
+    "base": 85.19297850793293,
+    "wat": 97.83954090244178,
+    "base_min": 79.73444356925846,
+    "base_max": 90.18791493192303,
+    "wat_min": 97.6482502531788,
+    "wat_max": 97.9970743783054,
+    "urls": [
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/zqzd48hg",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/o891125y",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/jggc8274",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/esfw16mb",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/s5m6s8xg"
+    ]
+  },
+  {
+    "noise": 0.2,
+    "base": 69.4261280522111,
+    "wat": 97.29492517159898,
+    "base_min": 55.643074153257565,
+    "base_max": 85.09620794418814,
+    "wat_min": 96.91121863395972,
+    "wat_max": 97.56385731968044,
+    "urls": [
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/fyxv3kr5",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/knvt4cgd",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/us109qgw",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/e0130bk5",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/qxb5r3py"
+    ]
+  },
+  {
+    "noise": 0.3,
+    "base": 60.2340497355688,
+    "wat": 96.45212107572858,
+    "base_min": 48.233374592100816,
+    "base_max": 73.810059637673,
+    "wat_min": 96.07291549454258,
+    "wat_max": 96.7255541802633,
+    "urls": [
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ee27xbes",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/2fggi7d1",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ktsbwxb6",
+      "https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ybeulev2"
+    ]
+  }
+]

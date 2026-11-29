@@ -1,0 +1,214 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "C:\\Users\\Tung\\Desktop\\Tung\\IntroML-StudyingAboutWRSpaper\\poster\\poster_a2_v2_20261128",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "7607e2d89fa303e6bd093d8b100ae6bcfe66964a5f99956333026a16fbf844b1",
+    "file_count": 1,
+    "files": [
+      {
+        "file": "01_visual_poster.svg",
+        "sha256": "46070fc484d9524d214c887c9135ecfa6c6dec2b5992ad62dfb9446b9410e726"
+      }
+    ]
+  },
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "warnings": 1,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 1,
+      "issues": [
+        {
+          "file": "01_visual_poster.svg",
+          "message": "Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels."
+        }
+      ]
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#77D7CB": [
+        "01_visual_poster.svg"
+      ],
+      "#9CAFB9": [
+        "01_visual_poster.svg"
+      ],
+      "#DAE7ED": [
+        "01_visual_poster.svg"
+      ],
+      "#DDF0EC": [
+        "01_visual_poster.svg"
+      ],
+      "#E0F2EE": [
+        "01_visual_poster.svg"
+      ],
+      "#EDF3F6": [
+        "01_visual_poster.svg"
+      ],
+      "#F3F6F8": [
+        "01_visual_poster.svg"
+      ],
+      "#F4F8FA": [
+        "01_visual_poster.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {}
+  },
+  "carrier_receipt": {
+    "scope": "informational-not-a-quota",
+    "pages": 1,
+    "totals": {
+      "text_elements": 49,
+      "image_placements": 1,
+      "icons": 0,
+      "svg_geometry_elements": 90,
+      "preset_shapes": 0,
+      "page_frame_elements": 7,
+      "marker_uses": 5,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "pages_with": {
+      "images": 1,
+      "icons": 0,
+      "presets": 0,
+      "charts": 0,
+      "tables": 0,
+      "formulas": 0,
+      "inline_emphasis_runs": 0,
+      "gradient_uses": 0,
+      "filter_uses": 0,
+      "text_effects": 0
+    },
+    "relationship_pages": 1,
+    "geometry_elements": {
+      "circle": 35,
+      "ellipse": 0,
+      "line": 14,
+      "path": 0,
+      "polygon": 0,
+      "polyline": 0,
+      "rect": 41
+    },
+    "preset_names": {},
+    "native_objects": {
+      "chart": 0,
+      "formula_block": 0,
+      "formula_inline": 0,
+      "other": 0,
+      "table": 0
+    },
+    "image_page_max_frame_share_range": [
+      0.0671,
+      0.0671
+    ]
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_visual_poster.svg",
+      "path": "C:\\Users\\Tung\\Desktop\\Tung\\IntroML-StudyingAboutWRSpaper\\poster\\poster_a2_v2_20261128\\svg_output\\01_visual_poster.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [
+        "Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels."
+      ],
+      "info": {
+        "viewbox": "0 0 1587.40157480315 2245.03937007874",
+        "carrier_receipt": {
+          "text_elements": 49,
+          "images": {
+            "placements": 1,
+            "files": [
+              "w8a-comparison.png"
+            ],
+            "max_frame_share": 0.0671
+          },
+          "icons": 0,
+          "effects": {
+            "inline_emphasis_runs": 0,
+            "gradient_uses": 0,
+            "filter_uses": 0,
+            "text_effects": 0
+          },
+          "geometry": {
+            "svg_elements": {
+              "rect": 41,
+              "circle": 35,
+              "ellipse": 0,
+              "line": 14,
+              "polyline": 0,
+              "polygon": 0,
+              "path": 0
+            },
+            "preset_shapes": 0,
+            "preset_names": {},
+            "page_frame_elements": 7,
+            "marker_uses": {
+              "start": 0,
+              "mid": 0,
+              "end": 5
+            }
+          },
+          "native_objects": {
+            "chart": 0,
+            "table": 0,
+            "formula_block": 0,
+            "formula_inline": 0,
+            "other": 0
+          }
+        },
+        "fonts": [
+          "Arial"
+        ],
+        "text_elements": 49,
+        "tspan_elements": 56,
+        "hyperlinks": 6,
+        "contextual_values": {
+          "colors": [
+            "#77D7CB",
+            "#9CAFB9",
+            "#DAE7ED",
+            "#DDF0EC",
+            "#E0F2EE",
+            "#EDF3F6",
+            "#F3F6F8",
+            "#F4F8FA"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "46070fc484d9524d214c887c9135ecfa6c6dec2b5992ad62dfb9446b9410e726"
+    }
+  ]
+}

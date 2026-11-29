@@ -1,0 +1,33 @@
+{
+  "dataset": "synthetic",
+  "D": 300,
+  "K": 1,
+  "method": "wat",
+  "seed": 42,
+  "predict_every": 32,
+  "samples": 96,
+  "P": 3,
+  "n_train": 96,
+  "query_batch": 16,
+  "update_s": 0.008396200079005212,
+  "aggregate_s": 0.00023750000400468707,
+  "dot_s": 0.0002598999999463558,
+  "inference_s": 0.0004974000039510429,
+  "wall_s": 0.009216800011927262,
+  "traced_peak_bytes": 13961,
+  "rss_baseline_bytes": 150900736,
+  "rss_peak_bytes": 150978560,
+  "resident_bytes": 2400,
+  "accumulator_bytes": 0,
+  "ema_bytes": 0,
+  "resident_count": 1,
+  "provenance": {
+    "generator": "sparse Gaussian iid random labels",
+    "density": 0.05333333333333334,
+    "seed": 42,
+    "stream_sha256": "5ca7e9378962e1942959ca6c938557c9e000d8b96d43eab0ba83b959f11fc57b"
+  },
+  "status": "development_local",
+  "wandb_url": "",
+  "reportable": false
+}

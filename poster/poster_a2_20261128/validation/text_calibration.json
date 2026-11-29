@@ -1,0 +1,131 @@
+{
+  "roles": {
+    "body": {
+      "family": "Arial",
+      "size": 27.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 3.5,
+      "latin_chars_per_100px": 7.5,
+      "caps_chars_per_100px": 5.8,
+      "digits_chars_per_100px": 6.3,
+      "citation_chars_per_100px": 7.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1433.7,
+        "slide": "P01",
+        "text": "W2 8KD bytes and O(PKD) re-aggregation,…"
+      }
+    },
+    "title": {
+      "family": "Arial",
+      "size": 72.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.3,
+      "latin_chars_per_100px": 2.8,
+      "caps_chars_per_100px": 2.2,
+      "digits_chars_per_100px": 2.4,
+      "citation_chars_per_100px": 2.7,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1407.8,
+        "slide": "P01",
+        "text": "WAT: ổn định dự đoán, giới hạn triển kh…"
+      }
+    },
+    "subtitle": {
+      "family": "Arial",
+      "size": 34.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.8,
+      "latin_chars_per_100px": 5.9,
+      "caps_chars_per_100px": 4.6,
+      "digits_chars_per_100px": 5.0,
+      "citation_chars_per_100px": 5.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": {
+        "px": 1151.3,
+        "slide": "P01",
+        "text": "Hiệu quả của reservoir phụ thuộc phân p…"
+      }
+    },
+    "annotation": {
+      "family": "Arial",
+      "size": 22.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.3,
+      "latin_chars_per_100px": 9.2,
+      "caps_chars_per_100px": 7.1,
+      "digits_chars_per_100px": 7.7,
+      "citation_chars_per_100px": 8.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "display": {
+      "family": "Arial",
+      "size": 60.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 1.6,
+      "latin_chars_per_100px": 3.4,
+      "caps_chars_per_100px": 2.6,
+      "digits_chars_per_100px": 2.8,
+      "citation_chars_per_100px": 3.3,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "footnote": {
+      "family": "Arial",
+      "size": 18.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 5.2,
+      "latin_chars_per_100px": 11.2,
+      "caps_chars_per_100px": 8.7,
+      "digits_chars_per_100px": 9.4,
+      "citation_chars_per_100px": 10.9,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "formula": {
+      "family": "Arial",
+      "size": 32.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.9,
+      "latin_chars_per_100px": 6.3,
+      "caps_chars_per_100px": 4.9,
+      "digits_chars_per_100px": 5.3,
+      "citation_chars_per_100px": 6.2,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "kicker": {
+      "family": "Arial",
+      "size": 20.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 4.7,
+      "latin_chars_per_100px": 10.1,
+      "caps_chars_per_100px": 7.9,
+      "digits_chars_per_100px": 8.5,
+      "citation_chars_per_100px": 9.8,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    },
+    "section": {
+      "family": "Arial",
+      "size": 38.0,
+      "weight": "normal",
+      "cjk_chars_per_100px": 2.5,
+      "latin_chars_per_100px": 5.3,
+      "caps_chars_per_100px": 4.1,
+      "digits_chars_per_100px": 4.5,
+      "citation_chars_per_100px": 5.2,
+      "script_clusters_per_100px": {},
+      "longest_planned_line": null
+    }
+  },
+  "script_samples": {},
+  "source": "spec_lock.md",
+  "generated_at": "2026-11-28T03:57:10Z",
+  "notes": [
+    "role display (60px, at least twice body) has no display_family and uses body_family; declare display_family if it is display type",
+    "every role is measured at normal weight; recalibrate a role realized as bold deck-wide with --role NAME:FAMILY:SIZE:bold: bold widens Latin and digits about 7%, while the bundled advance table gives CJK one width for both weights"
+  ]
+}

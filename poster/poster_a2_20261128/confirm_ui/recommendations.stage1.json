@@ -1,0 +1,36 @@
+{
+  "stage": "stage1",
+  "lang": "en",
+  "primary_language": "vi-VN",
+  "recommend": {
+    "canvas": "1587x2245"
+  },
+  "audience": {
+    "value": "Giảng viên và sinh viên tại Poster Workshop; người đọc hiểu ML cơ bản."
+  },
+  "communication_intent": {
+    "value": "Bảo vệ phê bình WAT bằng lập luận có điều kiện và thực nghiệm truy xuất được; trình bày 3 strengths, 2 limitations và 2 future directions."
+  },
+  "audience_outcome": {
+    "value": "Phân biệt ưu điểm đã có căn cứ, giới hạn i.i.d./drift và chi phí dense/online aggregation; kiểm tra trực tiếp bằng chứng W&B."
+  },
+  "core_message": {
+    "value": "WAT giảm phụ thuộc vào nghiệm cuối; độ ổn định và chi phí phụ thuộc phân phối dữ liệu, K,D và tần suất tổng hợp. Chỉ giữ hai weakness có evidence phù hợp."
+  },
+  "delivery_context": {
+    "value": "Một poster duy nhất A2 Portrait đúng 420×594 mm, bảo vệ trực tiếp khoảng 5 phút. Kích thước vật lý A2 là ràng buộc; pixel canvas là quy đổi phục vụ thiết kế."
+  },
+  "artifact_afterlife": {
+    "value": "File poster/poster_a2.pptx nộp Moodle; sources và workflow lưu trong repo để tái tạo."
+  },
+  "content_divergence": {
+    "value": "Được rút gọn và sắp xếp lại theo issue→theory→evidence→future direction. Không bịa kết quả; W1/W3 và W&B W2 đang chờ evidence."
+  },
+  "template_options": {
+    "schema_version": 1,
+    "phase": "template",
+    "lang": "en",
+    "explicit_workspace_roots": [],
+    "default_mode": "free_design"
+  }
+}

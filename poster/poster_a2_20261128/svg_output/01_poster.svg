@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1587.40157480315" height="2245.03937007874" viewBox="0 0 1587.40157480315 2245.03937007874" data-pptx-page-role="content" font-family="Arial">
+<rect x="0" y="0" width="1587.40157480315" height="2245.03937007874" fill="#FFFFFF" id="field-0" data-pptx-role="background" />
+<rect x="0" y="0" width="1587.40157480315" height="358" fill="#142B40" id="field-1" data-pptx-role="decoration" />
+<rect x="0" y="358" width="1587.40157480315" height="52" fill="#FCF0E4" id="field-6" data-pptx-role="decoration" />
+<line x1="64" y1="705" x2="1523" y2="705" stroke="#C9D6DC" stroke-width="2" id="rule-18" data-pptx-role="decoration" />
+<line x1="64" y1="1238" x2="1523" y2="1238" stroke="#C9D6DC" stroke-width="2" id="rule-31" data-pptx-role="decoration" />
+<rect x="64" y="1563" width="1459" height="67" fill="#EEF5F5" id="field-37" data-pptx-role="decoration" />
+<line x1="64" y1="1663" x2="1523" y2="1663" stroke="#C9D6DC" stroke-width="2" id="rule-39" data-pptx-role="decoration" />
+<rect x="64" y="2079" width="1459" height="62" fill="#EEF5F5" id="field-45" data-pptx-role="decoration" />
+<g id="masthead" data-pptx-bounds="64 30 1459 326"><text x="64" y="59" font-family="Arial" font-size="20" fill="#77D7CB" font-weight="700">
+<tspan x="64" y="59">NEURIPS 2024 / PHÊ BÌNH &amp; THỰC NGHIỆM</tspan>
+</text>
+<text x="64" y="149" font-family="Arial" font-size="72" fill="#FFFFFF" font-weight="700">
+<tspan x="64" y="149">WAT: ổn định dự đoán,</tspan>
+<tspan x="64" y="233">giới hạn triển khai</tspan>
+</text>
+<text x="66" y="281" font-family="Arial" font-size="27" fill="#DAE7ED" font-weight="400">
+<tspan x="66" y="281">Weighted Reservoir Sampling cho học trực tuyến Passive–Aggressive</tspan>
+</text>
+<text x="66" y="327" font-family="Arial" font-size="20" fill="#DAE7ED" font-weight="400">
+<tspan x="66" y="327">NHÓM 8 · Nguyên 24122044 · Tùng 24122056 · Tiến Mạnh 24122042</tspan>
+</text>
+</g><g id="status" data-pptx-bounds="64 365 1459 44"><text x="64" y="392" font-family="Arial" font-size="22" fill="#B55B28" font-weight="700">
+<tspan x="64" y="392">BẢN NHÁP THIẾT KẾ · Evidence Lab 1 có sẵn; Lab 2 chưa đủ điều kiện nộp.</tspan>
+</text>
+</g><g id="strengths" data-pptx-bounds="64 435 1459 255"><text x="64" y="469" font-family="Arial" font-size="38" fill="#142B40" font-weight="700">
+<tspan x="64" y="469">Ba điểm mạnh có căn cứ</tspan>
+</text>
+<text x="64" y="514" font-family="Arial" font-size="22" fill="#007F7B" font-weight="700">
+<tspan x="64" y="514">01</tspan>
+</text>
+<text x="64" y="554" font-family="Arial" font-size="27" fill="#142B40" font-weight="700">
+<tspan x="64" y="554">Không cần holdout chọn nghiệm</tspan>
+</text>
+<text x="64" y="600" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="64" y="600">Survival lấy ngay từ stream;</tspan>
+<tspan x="64" y="637">không chấm từng candidate</tspan>
+<tspan x="64" y="674">trên validation riêng. [1, §3]</tspan>
+</text>
+<text x="566" y="514" font-family="Arial" font-size="22" fill="#007F7B" font-weight="700">
+<tspan x="566" y="514">02</tspan>
+</text>
+<text x="566" y="554" font-family="Arial" font-size="27" fill="#142B40" font-weight="700">
+<tspan x="566" y="554">Bộ nhớ chặn theo độ dài T</tspan>
+</text>
+<text x="566" y="600" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="566" y="600">Giữ tối đa K vector thay vì</tspan>
+<tspan x="566" y="637">toàn bộ lịch sử. Chi phí vẫn</tspan>
+<tspan x="566" y="674">tăng theo K và D. [1, Alg. 1]</tspan>
+</text>
+<text x="1068" y="514" font-family="Arial" font-size="22" fill="#007F7B" font-weight="700">
+<tspan x="1068" y="514">03</tspan>
+</text>
+<text x="1068" y="554" font-family="Arial" font-size="27" fill="#142B40" font-weight="700">
+<tspan x="1068" y="554">Một vector khi suy luận</tspan>
+</text>
+<text x="1068" y="600" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="1068" y="600">Averaging thành một predictor;</tspan>
+<tspan x="1068" y="637">sau tổng hợp, dot-product</tspan>
+<tspan x="1068" y="674">dense tốn O(D). [1, §3]</tspan>
+</text>
+</g><g id="evidence" data-pptx-bounds="54 730 1485 492"><text x="64" y="764" font-family="Arial" font-size="38" fill="#142B40" font-weight="700">
+<tspan x="64" y="764">Bằng chứng đã có: bền hơn trước nhiễu nhãn</tspan>
+</text>
+<text x="64" y="806" font-family="Arial" font-size="22" fill="#506776" font-weight="400">
+<tspan x="64" y="806">LAB 1 · W8A · PAC-WRS K=64, Standard / Simple · mean 5 seeds (42–46)</tspan>
+</text>
+<image href="../images/lab1-noise.png" x="54" y="832" width="960" height="320" preserveAspectRatio="xMidYMid meet" />
+<text x="1060" y="893" font-family="Arial" font-size="60" fill="#007F7B" font-weight="700">
+<tspan x="1060" y="893">96,45%</tspan>
+</text>
+<text x="1060" y="938" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="1060" y="938">PAC-WRS ở 30% noise</tspan>
+<tspan x="1060" y="976">PAC baseline: 60,23%</tspan>
+</text>
+<text x="1060" y="1046" font-family="Arial" font-size="27" fill="#506776" font-weight="400">
+<tspan x="1060" y="1046">Nhiễu train đối xứng;</tspan>
+<tspan x="1060" y="1084">test giữ sạch. Kết quả này</tspan>
+<tspan x="1060" y="1122">chưa kiểm chứng drift.</tspan>
+</text>
+<text x="64" y="1173" font-family="Arial" font-size="18" fill="#506776" font-weight="400">
+<tspan x="64" y="1173">[E] Nguồn W&amp;B theo mức nhiễu (mỗi nhãn mở một run; đủ 25 URLs trong notes):</tspan>
+</text>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ppvpoop9"><text x="64" y="1204" font-family="Arial" font-size="18" fill="#007F7B" text-decoration="underline">0% noise</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/xm8ayfwc"><text x="274" y="1204" font-family="Arial" font-size="18" fill="#007F7B" text-decoration="underline">5% noise</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/zqzd48hg"><text x="484" y="1204" font-family="Arial" font-size="18" fill="#007F7B" text-decoration="underline">10% noise</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/fyxv3kr5"><text x="694" y="1204" font-family="Arial" font-size="18" fill="#007F7B" text-decoration="underline">20% noise</text></a>
+<a href="https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o"><text x="904" y="1204" font-family="Arial" font-size="18" fill="#007F7B" text-decoration="underline">30% noise</text></a>
+</g><g id="issue-drift" data-pptx-bounds="64 1260 1459 370"><text x="64" y="1299" font-family="Arial" font-size="38" fill="#142B40" font-weight="700">
+<tspan x="64" y="1299">W1  Phân phối thay đổi, survival có thể lỗi thời</tspan>
+</text>
+<text x="64" y="1349" font-family="Arial" font-size="20" fill="#B55B28" font-weight="700">
+<tspan x="64" y="1349">GIỚI HẠN LÝ THUYẾT [1, §3.2; §5]</tspan>
+</text>
+<text x="64" y="1393" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="64" y="1393">Cận tổng quát hóa cần luồng i.i.d.</tspan>
+<tspan x="64" y="1431">Một nghiệm sống lâu trong quá khứ</tspan>
+<tspan x="64" y="1469">không bảo đảm phù hợp sau drift.</tspan>
+<tspan x="64" y="1507">Không suy ra định lý đã sai.</tspan>
+</text>
+<text x="835" y="1349" font-family="Arial" font-size="20" fill="#B55B28" font-weight="700">
+<tspan x="835" y="1349">KIỂM CHỨNG CẦN BỔ SUNG</tspan>
+</text>
+<text x="835" y="1393" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="835" y="1393">Abrupt / gradual drift; đo mức giảm</tspan>
+<tspan x="835" y="1431">và thời gian hồi phục của accuracy.</tspan>
+<tspan x="835" y="1469">Đối chứng: Base, WAT, EMA / Moving.</tspan>
+<tspan x="835" y="1507">Evidence W1 chưa được bàn giao.</tspan>
+</text>
+<text x="84" y="1605" font-family="Arial" font-size="27" fill="#007F7B" font-weight="700">
+<tspan x="84" y="1605">HƯỚNG 1  Time-decayed / drift-aware WRS: giảm ảnh hưởng nghiệm đã lỗi thời.</tspan>
+</text>
+</g><g id="issue-scaling" data-pptx-bounds="64 1680 1463 460"><text x="64" y="1722" font-family="Arial" font-size="38" fill="#142B40" font-weight="700">
+<tspan x="64" y="1722">W2  Bounded theo T chưa đủ để triển khai rẻ</tspan>
+</text>
+<text x="64" y="1772" font-family="Arial" font-size="20" fill="#B55B28" font-weight="700">
+<tspan x="64" y="1772">PHÂN TÍCH CHI PHÍ</tspan>
+</text>
+<text x="64" y="1815" font-family="Arial" font-size="27" fill="#22384A" font-weight="400">
+<tspan x="64" y="1815">Dense float64: resident = 8KD bytes.</tspan>
+<tspan x="64" y="1853">P lần tổng hợp lại tốn O(PKD),</tspan>
+<tspan x="64" y="1891">cộng chi phí nhân với dữ liệu query.</tspan>
+<tspan x="64" y="1929">Đây là chi phí cách hiện thực,</tspan>
+<tspan x="64" y="1967">không phải cận dưới mọi WAT.</tspan>
+</text>
+<image href="../images/theory-memory.png" x="827" y="1745" width="700" height="290" preserveAspectRatio="xMidYMid meet" />
+<text x="835" y="2054" font-family="Arial" font-size="18" fill="#506776" font-weight="400">
+<tspan x="835" y="2054">Tính từ 8KD; GB thập phân. Không phải peak RAM đo.</tspan>
+</text>
+<text x="84" y="2117" font-family="Arial" font-size="22" fill="#007F7B" font-weight="700">
+<tspan x="84" y="2117">HƯỚNG 2  Running-sum: đọc O(D), thêm state O(D); W2 full và W&amp;B còn chờ.</tspan>
+</text>
+</g><g id="references" data-pptx-bounds="64 2150 1459 75"><text x="64" y="2196" font-family="Arial" font-size="18" fill="#506776">with Weighted Reservoir Sampling,” NeurIPS, 2024, §§3–5.  [E] W&amp;B Lab 1: các liên kết theo noise ở trên.</text><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/38d88c3296eafb09d3971d091a19cf6b-Abstract-Conference.html"><text x="64" y="2170" font-family="Arial" font-size="18" fill="#506776">[1] S. Wu, F. Lu, E. Raff, J. Holt, “Stabilizing Linear Passive-Aggressive Online Learning</text></a></g></svg>

@@ -1,0 +1,270 @@
+
+=== 2026-11-28T03:36:38.950Z NOTE id=50cb455d13a9 ===
+Project initialized: profile=default; path=C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128
+
+=== 2026-11-28T03:37:34.719Z PYTHON run=35dba5bfc41a ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/project_manager.py", "import-sources", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "docs/critical-analysis/tv2-complexity.md", "docs/requirements/critical-analysis-2026-11-28.txt", "docs/requirements/lab2-empirical-demonstration-poster.txt"]
+stdout:
+  [OK] Imported sources into: C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128
+=== 2026-11-28T03:37:37.140Z END run=35dba5bfc41a elapsed_ms=2422 output_lines=9 retained=1 omitted=8 ===
+
+=== 2026-11-28T03:39:13.222Z PYTHON run=a27410ba93ad ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/confirm_ui/server.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--daemon", "--no-browser"]
+stderr:
+  [10:39:13] [ERROR] confirm_ui: invalid Stage 1 recommendations: [Errno 2] No such file or directory: 'C:\\Users\\Tung\\Desktop\\Tung\\IntroML-StudyingAboutWRSpaper\\poster\\poster_a2_20261128\\confirm_ui\\recommendations.stage1.json'
+=== 2026-11-28T03:39:13.747Z END run=a27410ba93ad elapsed_ms=532 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-11-28T03:39:20.501Z PYTHON run=1f247592471a ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/confirm_ui/server.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--daemon", "--no-browser"]
+stderr:
+  [10:39:21] [INFO] confirm_ui: log: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\confirm_ui\server.log
+  [10:39:24] [INFO] confirm_ui: started confirm UI in background: http://127.0.0.1:5050 (pid=25692)
+=== 2026-11-28T03:39:24.404Z END run=1f247592471a elapsed_ms=3905 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-11-28T03:39:42.622Z PYTHON run=66b80fb74399 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/confirm_ui/server.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--wait-only", "--wait-stage", "stage1", "--wait-timeout", "45"]
+stderr:
+  [10:39:43] [INFO] confirm_ui: waiting for browser confirmation stage=stage1...
+  [10:40:28] [ERROR] confirm_ui: timed out waiting for confirmation stage=stage1 — the page may still be open; re-check C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\confirm_ui\result.json before falling back to chat
+=== 2026-11-28T03:40:28.335Z END run=66b80fb74399 elapsed_ms=45717 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-11-28T03:40:35.340Z PYTHON run=ce404d1c6a38 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/confirm_ui/server.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--shutdown"]
+stderr:
+  [10:40:36] [INFO] confirm_ui: confirm server stopped (pid=25692)
+=== 2026-11-28T03:40:36.301Z END run=ce404d1c6a38 elapsed_ms=953 output_lines=1 retained=1 omitted=0 ===
+
+=== 2026-11-28T03:57:08.593Z PYTHON run=6f2548eb9a71 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/project_manager.py", "validate", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128"]
+stdout:
+  [WARN]
+  [OK] Project structure is valid, with warnings.
+=== 2026-11-28T03:57:09.829Z END run=6f2548eb9a71 elapsed_ms=1233 output_lines=5 retained=2 omitted=3 ===
+
+=== 2026-11-28T03:57:10.119Z PYTHON run=0a5a8b28a6eb ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/text_measure.py", "calibrate", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--outline"]
+=== 2026-11-28T03:57:10.518Z END run=0a5a8b28a6eb elapsed_ms=407 output_lines=19 retained=0 omitted=19 ===
+
+=== 2026-11-28T03:57:10.926Z PYTHON run=cc10852a2bf0 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_editor/server.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--live", "--daemon", "--no-browser"]
+stderr:
+  [10:57:12] [INFO] svg_editor: started live preview in background: http://127.0.0.1:6060 (pid=24396)
+  [10:57:12] [INFO] svg_editor: log: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\live_preview\server.log
+=== 2026-11-28T03:57:12.009Z END run=cc10852a2bf0 elapsed_ms=1078 output_lines=2 retained=2 omitted=0 ===
+
+=== 2026-11-28T03:57:33.626Z PYTHON run=7dd506733174 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/analyze_images.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128/images"]
+stdout:
+  [REPORT] Image analysis CSV: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\analysis\image_analysis.csv
+=== 2026-11-28T03:57:33.726Z END run=7dd506733174 elapsed_ms=94 output_lines=16 retained=1 omitted=15 ===
+
+=== 2026-11-28T03:57:33.885Z PYTHON run=75a41bd638af ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_quality_checker.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_poster.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Visible text requires one direct root font-family default; semantic groups and text elements keep only real overrides (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (40 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): svg[1]:font-family None -> 'Arial'; text[4]:font-family 'Arial' -> None; text[6]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels.
+  [SUMMARY] Check Summary
+  Total files: 1
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 1 (100%)
+    [ERROR] With errors: 1 (100%)
+  Provenance categories:
+    blocking: 1          hard findings; gate also requires exit 0
+    introduced: 4        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 1 | text: 39 | images: 2 | icons: 0
+    Geometry: SVG elements 8 | native presets 0 | page-frame elements 0 | marker uses 0
+    [ERROR] Outline hyperlinks: 01_poster.svg links to https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o, https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/fyxv3kr5, https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ppvpoop9, https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/xm8ayfwc, https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/zqzd48hg but design_spec.md §IX Slide 01 plans https://proceedings.neurips.cc/paper_files/paper/2024/hash/38d88c3296eafb09d3971d091a19cf6b-Abstract-Conference.html.
+    1. XML well-formedness: write typography as raw Unicode (—, ©, →, NBSP); escape XML reserved chars as &amp; &lt; &gt; &quot; &apos; — never use HTML named entities like &nbsp; &mdash; &copy;
+    2. viewBox issues: root viewBox is the canvas authority (see references/canvas-formats.md)
+    3. Paint recommendation: generated SVG prefers uppercase #RRGGBB plus channel-specific opacity; compatible alternatives remain non-blocking
+    4. foreignObject: Use <text> + <tspan> for manual line breaks
+  [REPORT] JSON quality report exported: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\svg_quality_report.json
+=== 2026-11-28T03:57:36.102Z END run=75a41bd638af elapsed_ms=2219 output_lines=45 retained=23 omitted=22 ===
+
+=== 2026-11-28T03:58:11.488Z PYTHON run=251a211ba66f ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_quality_checker.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [ERROR] 01_poster.svg - Failed
+     viewBox: 0 0 1587.40157480315 2245.03937007874
+     [ERROR] <g id="unit-26"> data-pptx-bounds overlaps <g id="unit-27"> data-pptx-bounds by 1265.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-26"> data-pptx-bounds overlaps <g id="unit-28"> data-pptx-bounds by 1055.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-26"> data-pptx-bounds overlaps <g id="unit-29"> data-pptx-bounds by 845.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-26"> data-pptx-bounds overlaps <g id="unit-30"> data-pptx-bounds by 635.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-27"> data-pptx-bounds overlaps <g id="unit-28"> data-pptx-bounds by 1055.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-27"> data-pptx-bounds overlaps <g id="unit-29"> data-pptx-bounds by 845.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-27"> data-pptx-bounds overlaps <g id="unit-30"> data-pptx-bounds by 635.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-28"> data-pptx-bounds overlaps <g id="unit-29"> data-pptx-bounds by 845.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-28"> data-pptx-bounds overlaps <g id="unit-30"> data-pptx-bounds by 635.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-29"> data-pptx-bounds overlaps <g id="unit-30"> data-pptx-bounds by 635.4px x 22.5px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-33"> data-pptx-bounds overlaps <g id="unit-35"> data-pptx-bounds by 704.4px x 25.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-34"> data-pptx-bounds overlaps <g id="unit-36"> data-pptx-bounds by 704.4px x 147.8px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-41"> data-pptx-bounds overlaps <g id="unit-43"> data-pptx-bounds by 700.0px x 25.0px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <g id="unit-42"> data-pptx-bounds overlaps <g id="unit-43"> data-pptx-bounds by 700.0px x 185.8px; keep ordinary direct-root module zones disjoint beyond the 1px tolerance
+     [ERROR] <text> (x=64, y=59; text='NEURIPS 2024 / PHÊ B…') exceeds <g id="unit-02"> data-pptx-bounds on the vertical axis: content (64.0, 42.0)-(532.0, 66.0), container (64.0, 39.0)-(1539.4, 64.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=149; text='WAT: ổn định dự đoán…') exceeds <g id="unit-03"> data-pptx-bounds on the vertical axis: content (64.0, 87.8)-(908.5, 258.2), container (64.0, 77.0)-(1539.4, 205.0), overflow horizontal 0.0%, vertical 41.6% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=66, y=281; text='Weighted Reservoir S…') exceeds <g id="unit-04"> data-pptx-bounds on the vertical axis: content (66.0, 258.1)-(954.3, 290.4), container (66.0, 254.0)-(1539.4, 287.8), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=66, y=327; text='NHÓM 8 · Nguyên 2412…') exceeds <g id="unit-05"> data-pptx-bounds on the vertical axis: content (66.0, 310.0)-(740.8, 334.0), container (66.0, 307.0)-(1539.4, 332.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=392; text='BẢN NHÁP THIẾT KẾ · …') exceeds <g id="unit-07"> data-pptx-bounds on the vertical axis: content (64.0, 373.3)-(921.1, 399.7), container (64.0, 370.0)-(1539.4, 397.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=469; text='Ba điểm mạnh có căn …') exceeds <g id="unit-08"> data-pptx-bounds on the vertical axis: content (64.0, 436.7)-(537.9, 482.3), container (64.0, 431.0)-(1539.4, 478.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=514; text='01') exceeds <g id="unit-09"> data-pptx-bounds on the vertical axis: content (64.0, 495.3)-(89.9, 521.7), container (64.0, 492.0)-(544.0, 519.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=554; text='Không cần holdout ch…') exceeds <g id="unit-10"> data-pptx-bounds on the vertical axis: content (64.0, 531.0)-(510.6, 563.5), container (64.0, 527.0)-(544.0, 560.8), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=566, y=514; text='02') exceeds <g id="unit-12"> data-pptx-bounds on the vertical axis: content (566.0, 495.3)-(591.9, 521.7), container (566.0, 492.0)-(1046.0, 519.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=566, y=554; text='Bộ nhớ chặn theo độ …') exceeds <g id="unit-13"> data-pptx-bounds on the vertical axis: content (566.0, 531.0)-(926.5, 563.5), container (566.0, 527.0)-(1046.0, 560.8), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1068, y=514; text='03') exceeds <g id="unit-15"> data-pptx-bounds on the vertical axis: content (1068.0, 495.3)-(1093.9, 521.7), container (1068.0, 492.0)-(1548.0, 519.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1068, y=554; text='Một vector khi suy l…') exceeds <g id="unit-16"> data-pptx-bounds on the vertical axis: content (1068.0, 531.0)-(1386.2, 563.5), container (1068.0, 527.0)-(1548.0, 560.8), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=764; text='Bằng chứng đã có: bề…') exceeds <g id="unit-19"> data-pptx-bounds on the vertical axis: content (64.0, 731.7)-(933.7, 777.3), container (64.0, 726.0)-(1539.4, 773.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=806; text='LAB 1 · W8A · PAC-WR…') exceeds <g id="unit-20"> data-pptx-bounds on the vertical axis: content (64.0, 787.3)-(861.3, 813.7), container (64.0, 784.0)-(1539.4, 811.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=1060, y=893; text='96,45%') exceeds <g id="unit-22"> data-pptx-bounds on the vertical axis: content (1060.0, 842.0)-(1275.7, 914.0), container (1060.0, 833.0)-(1539.4, 908.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1173; text='[E] Nguồn W&B theo m…') exceeds <g id="unit-25"> data-pptx-bounds on the vertical axis: content (64.0, 1157.7)-(754.4, 1179.3), container (64.0, 1155.0)-(1539.4, 1177.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1204; text='0% noise') exceeds <g id="unit-26"> data-pptx-bounds on the vertical axis: content (64.0, 1188.7)-(142.5, 1210.3), container (64.0, 1186.0)-(1539.4, 1208.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=274, y=1204; text='5% noise') exceeds <g id="unit-27"> data-pptx-bounds on the vertical axis: content (274.0, 1188.7)-(352.5, 1210.3), container (274.0, 1186.0)-(1539.4, 1208.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=484, y=1204; text='10% noise') exceeds <g id="unit-28"> data-pptx-bounds on the vertical axis: content (484.0, 1188.7)-(573.1, 1210.3), container (484.0, 1186.0)-(1539.4, 1208.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=694, y=1204; text='20% noise') exceeds <g id="unit-29"> data-pptx-bounds on the vertical axis: content (694.0, 1188.7)-(783.1, 1210.3), container (694.0, 1186.0)-(1539.4, 1208.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=904, y=1204; text='30% noise') exceeds <g id="unit-30"> data-pptx-bounds on the vertical axis: content (904.0, 1188.7)-(993.1, 1210.3), container (904.0, 1186.0)-(1539.4, 1208.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1299; text='W1 Phân phối thay đổ…') exceeds <g id="unit-32"> data-pptx-bounds on the vertical axis: content (64.0, 1266.7)-(946.3, 1312.3), container (64.0, 1261.0)-(1539.4, 1308.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1349; text='GIỚI HẠN LÝ THUYẾT […') exceeds <g id="unit-33"> data-pptx-bounds on the vertical axis: content (64.0, 1332.0)-(425.0, 1356.0), container (64.0, 1329.0)-(1539.4, 1354.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=835, y=1349; text='KIỂM CHỨNG CẦN BỔ SU…') exceeds <g id="unit-35"> data-pptx-bounds on the vertical axis: content (835.0, 1332.0)-(1144.9, 1356.0), container (835.0, 1329.0)-(1539.4, 1354.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=84, y=1605; text='HƯỚNG 1 Time-decayed…') exceeds <g id="unit-38"> data-pptx-bounds on the vertical axis: content (84.0, 1582.0)-(1164.4, 1614.5), container (84.0, 1578.0)-(1539.4, 1611.8), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1722; text='W2 Bounded theo T ch…') exceeds <g id="unit-40"> data-pptx-bounds on the vertical axis: content (64.0, 1689.7)-(909.9, 1735.3), container (64.0, 1684.0)-(1539.4, 1731.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=1772; text='PHÂN TÍCH CHI PHÍ') exceeds <g id="unit-41"> data-pptx-bounds on the vertical axis: content (64.0, 1755.0)-(274.3, 1779.0), container (64.0, 1752.0)-(1539.4, 1777.0), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=835, y=2054; text='Tính từ 8KD; GB thập…') exceeds <g id="unit-44"> data-pptx-bounds on the vertical axis: content (835.0, 2038.7)-(1305.1, 2060.3), container (835.0, 2036.0)-(1539.4, 2058.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=84, y=2117; text='HƯỚNG 2 Running-sum:…') exceeds <g id="unit-46"> data-pptx-bounds on the vertical axis: content (84.0, 2098.3)-(947.5, 2124.7), container (84.0, 2095.0)-(1539.4, 2122.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=2170; text='[1] S. Wu, F. Lu, E.…') exceeds <g id="unit-47"> data-pptx-bounds on the vertical axis: content (64.0, 2154.7)-(814.5, 2176.3), container (64.0, 2152.0)-(1539.4, 2174.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [ERROR] <text> (x=64, y=2196; text='with Weighted Reserv…') exceeds <g id="unit-48"> data-pptx-bounds on the vertical axis: content (64.0, 2180.7)-(964.4, 2202.3), container (64.0, 2178.0)-(1539.4, 2200.5), overflow horizontal 0.0%, vertical 8.0% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (39 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[5]:font-family 'Arial' -> None; text[8]:font-family 'Arial' -> None; text[12]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains safely compactable page-space metadata (8 attribute(s)); examples: unit-22:data-pptx-bounds '1060 833 479.402 75' -> '1060 833 479.4 75'; unit-23:data-pptx-bounds '1060 911 479.402 71.75' -> '1060 911 479.4 71.75'; unit-24:data-pptx-bounds '1060 1019 479.402 109.75' -> '1060 1019 479.4 109.75' (advisory; normalize with `python3 scripts/compact_svg_coordinates.py <svg_output> --inplace --keep-native-frames`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels.
+     [WARN] <text> (x=1060, y=938; text='PAC-WRS ở 30% noise …') exceeds <g id="unit-23"> data-pptx-bounds on the vertical axis: content (1060.0, 915.0)-(1368.4, 985.5), container (1060.0, 911.0)-(1539.4, 982.8), overflow horizontal 0.0%, vertical 3.8% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] <text> (x=1060, y=1046; text='Nhiễu train đối xứng…') exceeds <g id="unit-24"> data-pptx-bounds on the vertical axis: content (1060.0, 1023.0)-(1389.5, 1131.5), container (1060.0, 1019.0)-(1539.4, 1128.8), overflow horizontal 0.0%, vertical 2.5% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] <text> (x=64, y=1393; text='Cận tổng quát hóa cầ…') exceeds <g id="unit-34"> data-pptx-bounds on the vertical axis: content (64.0, 1370.0)-(512.5, 1516.5), container (64.0, 1366.0)-(1539.4, 1513.8), overflow horizontal 0.0%, vertical 1.8% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] <text> (x=835, y=1393; text='Abrupt / gradual dri…') exceeds <g id="unit-36"> data-pptx-bounds on the vertical axis: content (835.0, 1370.0)-(1335.7, 1516.5), container (835.0, 1366.0)-(1539.4, 1513.8), overflow horizontal 0.0%, vertical 1.8% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+     [WARN] <text> (x=64, y=1815; text='Dense float64: resid…') exceeds <g id="unit-42"> data-pptx-bounds on the vertical axis: content (64.0, 1792.0)-(533.0, 1976.5), container (64.0, 1788.0)-(1539.4, 1973.8), overflow horizontal 0.0%, vertical 1.5% (error above 5%); expand the root module bounds into available non-overlapping space; otherwise reflow the text
+  [SUMMARY] Check Summary
+  Total files: 1
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 0 (0%)
+    [ERROR] With errors: 1 (100%)
+  Provenance categories:
+    blocking: 45         hard findings; gate also requires exit 0
+    introduced: 8        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 1 | text: 39 | images: 2 | icons: 0
+    Geometry: SVG elements 8 | native presets 0 | page-frame elements 8 | marker uses 0
+  [REPORT] JSON quality report exported: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\svg_quality_report.json
+=== 2026-11-28T03:58:13.602Z END run=251a211ba66f elapsed_ms=2110 output_lines=92 retained=69 omitted=23 ===
+
+=== 2026-11-28T03:58:42.306Z PYTHON run=3a15ca94a9f8 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_quality_checker.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_poster.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (45 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[11]:font-family 'Arial' -> None; text[13]:font-family 'Arial' -> None; text[16]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels.
+  [SUMMARY] Check Summary
+  Total files: 1
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 1 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 2        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 1 | text: 39 | images: 2 | icons: 0
+    Geometry: SVG elements 8 | native presets 0 | page-frame elements 8 | marker uses 0
+  [REPORT] JSON quality report exported: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\svg_quality_report.json
+=== 2026-11-28T03:58:44.507Z END run=3a15ca94a9f8 elapsed_ms=2203 output_lines=39 retained=17 omitted=22 ===
+
+=== 2026-11-28T03:58:53.064Z PYTHON run=1cb4f69e0ceb ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/total_md_split.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128"]
+stdout:
+  [OK] SVG files and notes have one-to-one correspondence
+  [Done] Successfully generated 1/1 file(s)
+  [Done] Notes splitting complete
+=== 2026-11-28T03:58:53.084Z END run=1cb4f69e0ceb elapsed_ms=16 output_lines=10 retained=3 omitted=7 ===
+
+=== 2026-11-28T03:58:57.422Z PYTHON run=1c6d7eba43fa ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/finalize_svg.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128"]
+stderr:
+  [ERROR] SVG finalization failed before publish: [('C:\\Users\\Tung\\Desktop\\Tung\\IntroML-StudyingAboutWRSpaper\\poster\\poster_a2_20261128\\svg_output\\01_poster.svg', 'C:\\Users\\Tung\\Desktop\\Tung\\IntroML-StudyingAboutWRSpaper\\poster\\poster_a2_20261128\\.svg_final.candidate-f68n011r\\01_poster.svg', "[Errno 13] Permission denied: 'C:\\\\Users\\\\Tung\\\\Desktop\\\\Tung\\\\IntroML-StudyingAboutWRSpaper\\\\poster\\\\poster_a2_20261128\\\\.svg_final.candidate-f68n011r\\\\01_poster.svg'")]
+=== 2026-11-28T03:58:58.045Z END run=1c6d7eba43fa elapsed_ms=625 output_lines=3 retained=1 omitted=2 ===
+
+=== 2026-11-28T03:59:08.211Z PYTHON run=37413f7ea0e6 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/finalize_svg.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128"]
+stdout:
+  [OK] Done!
+=== 2026-11-28T03:59:09.291Z END run=37413f7ea0e6 elapsed_ms=1078 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-28T03:59:18.323Z PYTHON run=310a7de1672d ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_to_pptx.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--no-animations", "-o", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2.pptx"]
+stdout:
+  [Done] Saved: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=1 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=2
+    [PPTX] C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2.pptx
+    [REPORT] C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\poster_a2.report.json
+=== 2026-11-28T03:59:20.980Z END run=310a7de1672d elapsed_ms=2657 output_lines=25 retained=5 omitted=20 ===
+
+=== 2026-11-28T04:00:30.164Z PYTHON run=655be96f02f6 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_quality_checker.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--canonical-authoring", "--stage", "final", "--json"]
+stdout:
+  [WARN] 01_poster.svg - Passed (with warnings)
+     [WARN] Noncanonical compact authoring: Authoring SVG contains noncanonical or redundant inherited style declarations (45 change(s)); examples (group:attr None -> value hoists the shared value onto that group; child:attr value -> None drops the copy the child now inherits): text[11]:font-family 'Arial' -> None; text[13]:font-family 'Arial' -> None; text[16]:font-family 'Arial' -> None (advisory; normalize with `python3 scripts/compact_svg_styles.py <svg_output> --inplace`, re-stamp pages that carry Chart/Table fallbacks, and rerun the final gate, or leave the explicit form)
+     [WARN] Compatible non-canonical root viewBox '0 0 1587.40157480315 2245.03937007874'; fractional dimensions are reserved for compatible imported custom slide sizes; new authoring uses integer pixels.
+  [SUMMARY] Check Summary
+  Total files: 1
+    [OK] Fully passed: 0 (0%)
+    [WARN] With warnings: 1 (100%)
+    [ERROR] With errors: 0 (0%)
+  Provenance categories:
+    blocking: 0          hard findings; gate also requires exit 0
+    introduced: 2        advisory; new or changed
+    inherited: 0         informational; prototype-identical
+    source-import: 0     informational; source-conversion loss
+  [CARRIERS] Actual-use receipt (informational; not a quota)
+    Pages: 1 | text: 39 | images: 2 | icons: 0
+    Geometry: SVG elements 8 | native presets 0 | page-frame elements 8 | marker uses 0
+  [REPORT] JSON quality report exported: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\svg_quality_report.json
+=== 2026-11-28T04:00:31.922Z END run=655be96f02f6 elapsed_ms=1750 output_lines=39 retained=17 omitted=22 ===
+
+=== 2026-11-28T04:00:46.859Z PYTHON run=c1cffe1e3eaa ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/finalize_svg.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128"]
+stdout:
+  [OK] Done!
+=== 2026-11-28T04:00:47.805Z END run=c1cffe1e3eaa elapsed_ms=952 output_lines=12 retained=1 omitted=11 ===
+
+=== 2026-11-28T04:00:55.676Z PYTHON run=4abb90dd82e5 ===
+cwd: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper
+argv: ["C:\\Users\\Tung\\AppData\\Local\\Programs\\Python\\Python312\\python.exe", "C:/Users/Tung/.codex/skills/ppt-master/scripts/svg_to_pptx.py", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128", "--no-animations", "-o", "C:/Users/Tung/Desktop/Tung/IntroML-StudyingAboutWRSpaper/poster/poster_a2_20261128/exports/poster_a2_reviewed.pptx"]
+stdout:
+  [Done] Saved: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\exports\poster_a2_reviewed.pptx
+    [POSTFLIGHT] status=passed-with-warnings quality_gate=passed slides=1 warning_categories=1
+    [POSTFLIGHT][WARNING] quality_introduced_warnings=2
+    [PPTX] C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\exports\poster_a2_reviewed.pptx
+    [REPORT] C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128\validation\poster_a2_reviewed.report.json
+=== 2026-11-28T04:00:57.623Z END run=4abb90dd82e5 elapsed_ms=1937 output_lines=25 retained=5 omitted=20 ===

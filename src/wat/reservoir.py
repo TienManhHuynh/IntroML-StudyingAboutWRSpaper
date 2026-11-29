@@ -81,12 +81,17 @@ class WeightedReservoir:
         candidate = Candidate(vector.copy(), int(survival), log_weight, log_race)
         # Negate race to make heap root the worst (largest race) candidate.
         entry = (-log_race, self._serial, candidate)
+        outgoing = self._heap[0][2] if len(self) == self.capacity else None
         if len(self) < self.capacity:
             heapq.heappush(self._heap, entry)
         else:
             heapq.heapreplace(self._heap, entry)
         self._shape = vector.shape
+        self._candidate_changed(outgoing, candidate)
         return True
+
+    def _candidate_changed(self, outgoing, incoming):
+        """Notify optional accumulators after acceptance; never called on rejection."""
 
     def aggregate(self, averaging="simple", voting_zeroing=False):
         """Return a fresh ensemble vector; empty reservoir raises ValueError.

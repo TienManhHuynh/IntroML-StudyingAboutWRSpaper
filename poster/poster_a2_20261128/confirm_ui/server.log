@@ -1,0 +1,11 @@
+[10:39:22] [INFO] confirm_ui: running at http://127.0.0.1:5050
+[10:39:22] [INFO] confirm_ui: project: C:\Users\Tung\Desktop\Tung\IntroML-StudyingAboutWRSpaper\poster\poster_a2_20261128
+[10:39:22] [INFO] confirm_ui: idle timeout: 900s (0 = disabled)
+ * Serving Flask app 'server'
+ * Debug mode: off
+[10:39:22] [INFO] confirm_ui: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5050
+[10:39:22] [INFO] confirm_ui: [33mPress CTRL+C to quit[0m
+[10:39:23] [INFO] confirm_ui: 127.0.0.1 - - [28/Nov/2026 10:39:23] "GET /api/health HTTP/1.1" 200 -
+[10:40:35] [INFO] confirm_ui: 127.0.0.1 - - [28/Nov/2026 10:40:35] "POST /api/shutdown HTTP/1.1" 200 -
+[10:40:36] [INFO] confirm_ui: shutting down (step4-cleanup)
