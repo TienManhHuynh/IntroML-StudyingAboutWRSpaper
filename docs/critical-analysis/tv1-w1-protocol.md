@@ -1,76 +1,96 @@
-# TV1 — W1 starter: Concept drift / stale reservoir
+# TV1 — W1 v2: Concept drift / stale reservoir
 
-## Trạng thái
-Bản khởi đầu cho W1, không phải toàn bộ bàn giao TV1. Chỉ triển khai Gaussian;
-chưa có w8a/sst2, chưa thay file tv1-theory.md, chưa chứng minh weakness trên
-5 seeds công khai. Không sửa PAC/FSOL/WAT/reservoir hoặc tracking.py của nhóm.
-Thử nghiệm cục bộ không thay bằng chứng W&B bắt buộc của môn.
+## Trạng thái và giới hạn
+Runner hỗ trợ synthetic Gaussian, w8a và sst2 qua loader nhóm, không sửa thuật toán
+nền hoặc tracking.py. Đây là THÍ NGHIỆM NHÓM TỰ THIẾT KẾ, không phải reproduction
+một bảng của paper và không phải drift tự nhiên có sẵn của w8a/sst2.
+Chưa hoàn tất tv1-theory.md, tuning, 5 seeds online, kiểm tra quyền public W&B,
+và ghép poster. Smoke chỉ kiểm tra kỹ thuật.
 
 ## Giả thuyết
-Sau drift, nghiệm có survival cao trong quá khứ có thể không còn phù hợp.
-WAT có thể giữ nhiều nghiệm như vậy và phục hồi chậm hơn Base/EMA/Moving Avg.
-Cần xem đồng thời chất lượng dự đoán và tỷ lệ nghiệm cũ; tương quan này tự nó
-chưa chứng minh hoàn toàn quan hệ nhân quả. Không tuyên bố định lý sai khi phá i.i.d.
+Nghiệm có survival cao trước drift có thể mất tính phù hợp sau drift. Reservoir
+không xét tuổi trực tiếp có thể giữ chúng và WAT thích nghi chậm hơn đối chứng.
+Quan sát đồng thời accuracy và tỷ lệ nghiệm cũ; tương quan không tự chứng minh
+quan hệ nhân quả. Không khẳng định định lý sai khi phá điều kiện i.i.d.
 
-## Protocol đã đặt trước
-- Gaussian 20 chiều, chuẩn hóa L2 từng mẫu. Nhãn A = sign(x @ teacher).
-  Quy luật B đối nhãn A. Đây là stress test nhân tạo mạnh, không phải drift tự nhiên.
-- No drift: A suốt luồng; Abrupt: đổi ở 50%; Gradual: xác suất lấy B
-  tăng tuyến tính từ 0 lên 1 trong đoạn 50–70%.
-- Cùng seed/scenario: mọi phương pháp nhận chính xác cùng X/y.
-  Cùng seed: các kịch bản dùng cùng X, cùng nhãn A.
-- Base PAC/FSOL; WAT Standard/Exponential (simple averaging); EMA;
-  Moving Avg. K=64, C_err=1, eta=1, lambda=0.5.
-  Đây là defaults chạy thử, chưa phải cấu hình đã tuning hoặc cấu hình Lab 1.
-- EMA của repo: gamma=0.9 đặt trọng số vào vector HIỆN TẠI.
-  Không được hiểu nhầm gamma=0.9 là 90% lịch sử.
-- Dự đoán trước cập nhật. Không reset ở drift, không flush terminal candidate.
-- Accuracy cửa sổ 100, checkpoint mỗi 50 mẫu.
-- pre_accuracy: toàn đoạn A trước drift; post_accuracy: toàn đoạn B sau transition.
-  early_post_accuracy: tối đa 500 mẫu đầu sau transition.
-- Recovery: số mẫu từ cuối transition đến khi accuracy cửa sổ >=0.8
-  trong 100 cửa sổ liên tiếp; cửa sổ phải hoàn toàn sau transition.
-  Không đạt thì để trống recovery_samples, recovery_censored=True.
-  No drift: recovery_applicable=False. Không lấy trung bình recovery bằng cách
-  chỉ giữ những runs phục hồi thành công và bỏ các runs bị censor.
-- Tỷ lệ nghiệm cũ: fraction của các nghiệm đang được GIỮ có thời điểm
-  sinh vector < mốc bắt đầu drift. Nghiệm sinh trong gradual transition
-  được phân loại riêng về thời gian theo quy tắc này, không coi tất cả là A/B.
-  Mean age tính từ lúc vector được tạo, không phải lúc được offer vào reservoir.
-  Control no-drift vẫn có mốc 50% để tham chiếu tuổi, không phải sự kiện drift thật.
-- Quan sát chỉ đọc qua hook _candidate_changed; tests kiểm tra không đổi sampler.
-  Tỷ lệ theo số lượng không đồng nghĩa tỷ lệ ảnh hưởng lên từng dự đoán.
-- Biểu đồ: seed mean +/- 1 SD (không phải confidence interval);
-  local 1-seed không có uncertainty band.
+## Dữ liệu và drift
+- Synthetic: Gaussian 20 chiều chuẩn hóa L2, nhãn theo một teacher tuyến tính.
+  Teacher sau drift đối nhãn teacher cũ; giữ RNG/schedule synthetic v1.
+- Real features: gọi loader gốc với seed và configs/data_sources.json pinned.
+  Train partition của loader chỉ dùng làm corpus học vocabulary cho sst2.
+  X_test/y_test của loader là POOL LUỒNG W1: lấy N dòng đầu đúng thứ tự seeded,
+  chuẩn hóa L2, giữ CSR; không lặp mẫu. Sau khi dùng online, pool này không còn
+  là final test set chưa chạm tới. Không dùng X_train để train learner trong W1.
+- Lý do chọn pool này: CountVectorizer chỉ fit corpus ngoài stream, không học
+  vocabulary từ các văn bản sẽ xuất hiện trong tương lai của luồng đánh giá.
+- Khác Lab 1: dùng subset luồng và chuẩn hóa L2 cho W1; không đối chiếu trực tiếp
+  các số này với accuracy Lab 1 hoặc paper. N mặc định 6000, smoke cố định 1200.
+  Nếu pool không đủ N, báo lỗi, không tự giảm hoặc lặp dữ liệu.
+- No drift: nhãn gốc. Abrupt: đảo mọi nhãn từ 50% luồng trở đi.
+  Gradual: xác suất đảo nhãn tăng từ 0 lên 1 trong đoạn 50–70%; sau 70% đảo hết.
+  Đảo nhãn làm đổi ngữ nghĩa lớp và cả tỷ lệ lớp ở dữ liệu lệch lớp; không tuyên
+  bố tách biệt ảnh hưởng của concept drift khỏi mọi loại distribution shift.
+- Cùng dataset/seed: cùng X, nhãn gốc, thứ tự giữa các scenarios và learners.
+  Không đổi random seed để chọn đường cong đẹp.
+- Lưu metadata nguồn/revision/SHA256, indices và flip mask trong từng trial.
+  stream_sha256 băm shape, features thực tế và labels sau drift.
 
-## Chạy Windows PowerShell từ thư mục repo
-Dùng Python trong .venv; nếu chưa có môi trường, theo README repo.
-Không cần W&B hoặc tải dataset cho smoke:
+## Các mô hình và thông số
+Base PAC/FSOL; WAT Standard/Exponential (simple averaging); EMA; Moving Average.
+K=64, C_err=1, eta=1, lambda=0.5. Đây là defaults stress test, CHƯA tuning.
+EMA repo đặt gamma=0.9 vào vector HIỆN TẠI, không phải 90% lịch sử.
+Không reset model tại mốc drift, không flush terminal candidate.
+Mỗi phương pháp có learner riêng; WAT không feedback vector ensemble vào learner.
 
+## Phép đo
+- Luôn predict BEFORE update; accuracy cửa sổ trailing 100, checkpoints mỗi 50.
+- Có accuracy và balanced accuracy (mean recall của cả hai lớp) để đọc dữ liệu
+  lệch lớp. Window thiếu một lớp: balanced accuracy để trống, không tự cho là 1.
+- V2 mặc định recovery_metric=balanced_accuracy, threshold=0.8, sustain=100:
+  cần 100 cửa sổ liên tiếp >=0.8, tất cả cửa sổ hoàn toàn sau cuối transition.
+  CLI --recovery-metric accuracy dùng cách v1 nếu cần kiểm tra hồi quy.
+  Recovery v1 và v2 không được gộp so sánh khi khác metric.
+- recovery_samples để trống khi chưa đạt; recovery_censored=True.
+  No drift: recovery_applicable=False. Xem recovery_valid_window_count để phân
+  biệt trường hợp thiếu lớp. Không loại runs censored rồi chỉ lấy trung bình
+  recovery của runs thành công; báo cả tỷ lệ phục hồi và thời gian quan sát.
+- pre_accuracy/pre_balanced_accuracy: toàn đoạn trước drift; post_*: toàn đoạn
+  sau cuối transition, không phải giá trị điểm cuối đồ thị.
+- old_fraction: số nghiệm đang giữ được sinh trước bắt đầu drift / tổng số giữ.
+  Không phải tỷ lệ đóng góp vào từng prediction. Reservoir rỗng: để trống.
+  mean_age từ lúc vector ra đời, không phải thời điểm được offer.
+  Control none dùng mốc 50% làm mốc tuổi tham chiếu, không có drift thật.
+- Hook _candidate_changed chỉ thêm metadata, không đổi sampler; có test tương đương.
+- Mỗi dataset có 3 cặp hình PNG 300 DPI và SVG: rolling_accuracy,
+  rolling_balanced_accuracy, old_fraction. Seed mean +/-1 SD, không phải CI.
+  Thiếu lớp tạo gap; số seed có giá trị có thể giảm theo window, xem CSV gốc.
+  Smoke 1 seed không có uncertainty band. Style chưa dùng template chung TV3.
+
+## Chạy PowerShell trong repo
+Giải nén v2 ghi đè đúng runner, tests và file protocol này. Không xóa output v1.
+Thêm dependency từ pyproject nếu môi trường còn thiếu:
+
+    .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
     .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_drift.py" -v
-    .\.venv\Scripts\python.exe experiments/run_drift_analysis.py --smoke --output results/lab2/drift-smoke-01
+    .\.venv\Scripts\python.exe experiments/run_drift_analysis.py --smoke --datasets synthetic w8a sst2 --output results/lab2/drift-smoke-02
 
-Thư mục output phải chưa tồn tại, lần chạy lại đổi hậu tố -02.
-Smoke: 1.200 mẫu, seed 42, 2 learners × 3 kịch bản × 5 phương pháp.
-Kết quả chính: drift_summary.csv, drift_curves.csv, drift_accuracy.svg/png (300 DPI);
-mỗi trial có config, checkpoints, metrics. environment.json ghi commit, dirty,
-versions và checksum source. Giữ nguyên cả folder khi chuyển kết quả cho nhóm.
+Smoke 1 seed, 18 trials paired, 90 dòng summary; real datasets cần Internet/cache.
+Mỗi trial chạy 5 phương pháp. Đổi output nếu folder đã tồn tại.
 
-Sau khi xem lại protocol, commit code trước lượt chạy chính thức.
-Synthetic 6.000 mẫu, 5 seeds 42–46 (30 W&B runs paired, 150 dòng summary):
+Trước full: review defaults hoặc chốt tuning validation riêng, commit code.
+Không chọn tham số theo test sau drift. Full có 5 seeds 42–46, 90 paired trials,
+450 dòng summary; mỗi W&B run ghi cả 5 phương pháp:
 
     .\.venv\Scripts\python.exe -m wandb login
-    .\.venv\Scripts\python.exe experiments/run_drift_analysis.py --wandb-mode online --wandb-entity TEN_ENTITY --output results/lab2/drift-synthetic-01
+    .\.venv\Scripts\python.exe experiments/run_drift_analysis.py --datasets synthetic w8a sst2 --wandb-mode online --wandb-entity TEN_ENTITY --output results/lab2/drift-full-01
 
-Lệnh online tạo runs trong wrs-reproduction-group8, tags lab2-empirical-demo,
-weakness-drift, synthetic. Cần đúng entity và project có chế độ public (runner
-không tự sửa quyền chia sẻ). Không tự fallback offline khi lỗi. Đường online
-chưa được xác minh trong phiên phát triển vì chưa có tài khoản W&B của nhóm.
+Runner đọc .env để hỗ trợ W&B config, không log secrets. Cần đúng entity và public
+project wrs-reproduction-group8. Tags lab2-empirical-demo, weakness-drift, dataset.
+Runner không tự sửa quyền project, không fallback offline. Online chưa xác minh
+trong phiên phát triển vì không có tài khoản nhóm. Lỗi giữa suite dừng chạy;
+CSV có thể chỉ chứa trials đã xong, không được coi là đủ coverage.
 
-## Các việc còn lại theo phân công
-1. Viết tv1-theory.md: strengths có nguồn, assumptions, Thm 1–4, W1, future direction.
-2. Chốt/tuning trên luồng validation riêng, không chọn tham số theo test sau drift.
-3. Bổ sung w8a/sst2 dùng loader nhóm; định nghĩa drift nhân tạo, lưu provenance.
-4. Chạy đủ 5 seeds và kiểm tra links W&B public.
-5. Đồng bộ style với scripts/plot_lab2_style.py khi Mạnh cung cấp.
-6. Bàn giao hình + text 60–80 từ + URLs, không chỉ gửi CSV.
+## Bàn giao còn lại
+tv1-theory.md (strengths có nguồn, assumptions, Thm 1–4, W1, hướng phát triển);
+kết quả 5 seeds public, 1–2 hình chọn lọc và text 60–80 từ; bảng mapping run URLs.
+Các kết quả lý thuyết hay số liệu chưa có bằng chứng phải để trạng thái chưa chốt.
