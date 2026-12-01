@@ -1,0 +1,53 @@
+{
+  "output": "results/lab2/drift-smoke-03",
+  "datasets": [
+    "synthetic",
+    "w8a",
+    "sst2"
+  ],
+  "sources": "C:\\Users\\Admin.DESKTOP-EAOBKUM\\Downloads\\IntroML-StudyingAboutWRSpaper\\configs\\data_sources.json",
+  "recovery_metric": "balanced_accuracy",
+  "smoke": true,
+  "wandb_mode": "disabled",
+  "wandb_entity": null,
+  "samples": 1200,
+  "dimensions": 20,
+  "K": 64,
+  "C_err": 1,
+  "eta": 1,
+  "lambda_": 0.5,
+  "gamma": 0.9,
+  "window": 100,
+  "every": 50,
+  "threshold": 0.8,
+  "sustain": 100,
+  "dataset": "synthetic",
+  "learner": "fsol",
+  "seed": 42,
+  "data": {
+    "dataset": "synthetic",
+    "scenario": "gradual",
+    "drift_start": 600,
+    "drift_end": 840,
+    "artificial": true,
+    "drift_present": true,
+    "drift_type": "artificial label-semantic inversion",
+    "generator": "unit-normalized Gaussian; antipodal linear teachers",
+    "stream_sha256": "4b99ed7fd9b379dc4e364a7f01698175509c17ca3151b04948d0018cf457fc9e",
+    "schedule_rng_state": {
+      "bit_generator": "PCG64",
+      "state": {
+        "state": 255282431185899173710176020179056485007,
+        "inc": 332724090758049132448979897138935081983
+      },
+      "has_uint32": 0,
+      "uinteger": 0
+    }
+  },
+  "seeds": [
+    42
+  ],
+  "ema_convention": "gamma weights CURRENT vector (repo Appendix D)",
+  "averaging": "simple",
+  "evidence": "development_local"
+}

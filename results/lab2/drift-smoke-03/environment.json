@@ -1,0 +1,39 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "git_commit": "b9c088dbaf89572e44e4d76f2b27b2aec4a805d7",
+  "git_dirty": true,
+  "source_sha256": {
+    "src\\__init__.py": "855948cbb715ae05d0d6e2b36e6e3e1c8868907b01f8a8412076bef4af54d52e",
+    "src\\data\\__init__.py": "08ceefba5f916af5d002b0b79323cab066c6c3bd03bc3697f3611ea114d4fad7",
+    "src\\data\\loader.py": "5759e32128682418816b05f73fb78de7a9fe3ba3d444c914c77d257ef80fce43",
+    "src\\evaluation\\__init__.py": "08ceefba5f916af5d002b0b79323cab066c6c3bd03bc3697f3611ea114d4fad7",
+    "src\\evaluation\\metrics.py": "31bd2ba93186e138c91866378cd313b96f2f5970b651338daf99fa0cd80740e4",
+    "src\\evaluation\\statistics.py": "de740b5a3fe8cbd7758fd6f131a0dea34ae4dd87ecc9712a17d3920d2dfa2a24",
+    "src\\evaluation\\tracking.py": "e02ecf47710e2f8b132063293303246f5fa7dc4578b82ae5849416e38d4e8362",
+    "src\\models\\__init__.py": "08ceefba5f916af5d002b0b79323cab066c6c3bd03bc3697f3611ea114d4fad7",
+    "src\\models\\_linear.py": "43cc3a2e1e3b06ebc9b2872639f6e6e46b5e50fe5291b9a67db44b12e4995e6f",
+    "src\\models\\fsol.py": "c86bc3ed9bcafa1b2dadf5679af273286898a900e2830937e40b46895e923905",
+    "src\\models\\pac.py": "cbde71a30befe352c4fda7bd0d149cf7c01118fee0a780befde15ee2f7c1901a",
+    "src\\wat\\__init__.py": "5eceb9e3a49c3fcd796b710c207fb1b59aa2f601f400ea053bed16c6e9e911bf",
+    "src\\wat\\incremental.py": "9654c33f78e54e14dfa3e913798d05019cc57c7fa95286bacaceed47fb7bf7f0",
+    "src\\wat\\reservoir.py": "24fd57a006a0ea3464454e68857cd63efd490ff8b93dbec5a3576c3a83e55924",
+    "src\\wat\\wat.py": "2d01e2de7dd726bd8c01777035a5ea72a5d0be36b08614be91d44f5f39d4d832",
+    "experiments\\__init__.py": "0f870cf1d50f4e930c32f369fdcc74d9edecd521f09891da326ac5fb5bc635d8",
+    "experiments\\compare_reference.py": "0ad06cf827ddc9510755058bfcfb8ccad88fc4c1a9c998ecdf7fcd25b199755f",
+    "experiments\\run_ablations.py": "01fdf54bee9d8fb80e171e5f34fee103f0b76e3c36316b0dd6fdc41eca8ae0d9",
+    "experiments\\run_drift_analysis.py": "cbfd8b9b0d3af49ec41b59fb66484e023f4edefa38ecc50bdeccf6cdf736af77",
+    "experiments\\run_noise_analysis.py": "9b578c4878734a4303e9997df8740b5f8ba54c7233dd606d3c6dc104ca9f1e89",
+    "experiments\\run_reproduction.py": "0a290bd88657f9683cf3329bb9453b08383573927e069a15a6c617b62d4b5403",
+    "experiments\\run_scaling_analysis.py": "dcee7513fb5e259f2e9293d6e88fdc1ff7bccb6b5f34adfa9412be312b776eff",
+    "experiments\\run_tuning.py": "a0b342a0c4bf503ab7620d62a0cf6affc530a20b612a61097c1773e83f01fd15",
+    "experiments\\summarize_results.py": "200f05bcc562e5d74c113a71c9ca0835cdedf154657e00637e02e7321f7b2368"
+  },
+  "scope": "W1 Gaussian / artificial label drift on real features; not natural drift"
+}
