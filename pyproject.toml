@@ -11,7 +11,7 @@ requires-python = ">=3.9"
 dependencies = ["numpy", "scipy", "scikit-learn", "matplotlib", "wandb", "huggingface_hub", "pyarrow", "python-dotenv"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "psutil"]
 lab2 = ["psutil"]
 
 [tool.setuptools.packages.find]
