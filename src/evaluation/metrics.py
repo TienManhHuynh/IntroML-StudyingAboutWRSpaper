@@ -47,3 +47,47 @@ def deviation(paper_value, reproduced_value, near_zero=1e-12):
         raise ValueError("Cannot compare non-finite values")
     delta = float(reproduced_value - paper_value)
     return {"delta": delta, "relative_percent": None if abs(paper_value) <= near_zero else 100 * delta / abs(paper_value)}
+
+
+def _validate_binary_pair(y_true, y_pred):
+    """Validate equally sized nonempty 1D {-1, +1} label arrays."""
+    truth, pred = np.asarray(y_true), np.asarray(y_pred)
+    if truth.ndim != 1 or truth.shape != pred.shape or not truth.size:
+        raise ValueError("Metrics require nonempty, equally sized 1D arrays")
+    if not np.isin(truth, [-1, 1]).all() or not np.isin(pred, [-1, 1]).all():
+        raise ValueError("Labels must be -1 or +1")
+    return truth, pred
+
+
+def class_recall(y_true, y_pred, label):
+    """Return recall for a binary class in {-1, +1}, or None when absent in y_true."""
+    if isinstance(label, bool) or label not in (-1, 1):
+        raise ValueError("label must be -1 or +1")
+    truth, pred = _validate_binary_pair(y_true, y_pred)
+    mask = truth == label
+    if not mask.any():
+        return None
+    return float(np.mean(pred[mask] == label))
+
+
+def balanced_accuracy(y_true, y_pred):
+    """Return unweighted mean recall across {-1, +1}; requires both classes in y_true."""
+    truth, pred = _validate_binary_pair(y_true, y_pred)
+    recall_pos = class_recall(truth, pred, 1)
+    recall_neg = class_recall(truth, pred, -1)
+    if recall_pos is None or recall_neg is None:
+        raise ValueError("Balanced accuracy requires both -1 and +1 classes in y_true")
+    return 0.5 * (recall_pos + recall_neg)
+
+
+def minority_recall(y_true, y_pred, minority_label=None):
+    """Return recall of the minority class (fewer samples in y_true; ties break to +1)."""
+    truth, pred = _validate_binary_pair(y_true, y_pred)
+    if minority_label is None:
+        n_pos = int(np.sum(truth == 1))
+        n_neg = int(np.sum(truth == -1))
+        minority_label = 1 if n_pos <= n_neg else -1
+    recall = class_recall(truth, pred, minority_label)
+    if recall is None:
+        raise ValueError("Minority class has zero samples in y_true")
+    return recall

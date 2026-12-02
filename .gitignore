@@ -17,6 +17,8 @@ data/processed/
 data/cache/
 results/raw/
 results/plans/
+results/lab2/*/imbalance/
+results/lab2/*/tuning_control/
 checkpoints/
 tmp/
 .chart-data-*/

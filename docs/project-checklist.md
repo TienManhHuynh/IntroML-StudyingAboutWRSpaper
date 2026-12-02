@@ -17,25 +17,27 @@ Yêu cầu môn lấy từ [project_description.txt](requirements/project_descri
 - [x] Một W&B project public (`wrs-reproduction-group8`), **1.275 runs** Đợt 1 đồng bộ online công khai.
 - [x] README có bảng experiment -> script -> public W&B run -> nhận xét ngắn gọn.
 - [x] Paper/reference vs reproduction (`results/batch1/reference_comparison.csv`), relative deviation và giải thích nguyên nhân 4 điểm divergence.
-- [ ] Một PPTX 20-40 slides kể cả appendix, dưới 20 MB (TV3 đã xong `slides/tv3_experiments.pptx` 9 slides; chờ ghép cùng TV1 & TV2).
+- [x] Một PPTX 20-40 slides kể cả appendix, dưới 20 MB (`slides/summary.pptx` đã được TV2 ghép từ phần TV1/TV2/TV3 và commit tại `002b505`/`325a199`, dung lượng 11,029,930 bytes < 20 MB).
 - [x] Phần TV3 (`slides/tv3_experiments.pptx`): mỗi slide có notes <=500 từ (`107–161` từ), giải thích lập luận (cần kiểm đồng bộ TV1 & TV2 khi ghép deck).
 - [x] Phần TV3: slide trực quan (3 native charts + 6 native tables); không đoạn văn dài/raw source code.
 - [x] Phần TV3: hình tự vẽ/tái dựng (`figures/batch1_*.svg/png`, native PPTX charts), citation IEEE ở chân slide, không References slide riêng (cần TV2 bổ sung citation khi ghép).
 - [x] TV1 & TV2 đã chuẩn bị motivation, predecessors, novelty, notation, pipeline, components, theory/complexity (`slides/TV1.pptx`, `slides/tv2.pptx`).
-- [ ] PPTX gộp cuối (20–40 slides) và link repo nộp riêng trên Moodle trước 21/11/2026.
+- [x] PPTX gộp (`slides/summary.pptx`, ~11.0 MB < 20 MB) đã commit trên `main` (`002b505`, `325a199`); cần xác nhận bản nộp trên Moodle.
 
 ## Contract nội bộ và phản hồi ghi trong phân công
 
 - [x] Training và inference pipeline rõ input/output (`docs/implementation-contract.md`, `src/wat/`).
-- [ ] Theme 16:9 thống nhất; không overlap/clipping khi mở Slide Show bản gộp cuối (TV3 đã QA xong; chờ ghép TV1/TV2).
-- [ ] Xác nhận đồng bộ dải slide liên tục khi ghép `TV1.pptx` + `tv2.pptx` + `tv3_experiments.pptx` (chốt ranh giới Slide 12 Survival Time giữa TV1/TV2).
-- [x] Hoàn tất code/thực nghiệm/slide TV3 Đợt 1 (18/11/2026); đang ở bước ghép/QA nhóm (16–20/11).
+- [x] Theme 16:9 thống nhất và ranh giới slide đã ghép vào `slides/summary.pptx`; tiếp tục kiểm tra lại khi thuyết trình/lưu trữ.
+- [x] Hoàn tất code/thực nghiệm/slide TV3 Đợt 1 (18/11/2026).
 - [x] Label noise bổ sung (200 runs trên 4 bộ) đi kèm bảng chính, không dùng để che giấu 8 bộ `planned`.
 
-## Checkpoint poster về sau
+## Milestone 3 / Lab 2: Critical Analysis & Empirical Demonstration (Cập nhật 01/12/2026)
 
-- [ ] Phê bình lý thuyết có căn cứ, thí nghiệm kiểm chứng điểm yếu (đã có manh mối từ `deviation_band` và giới hạn bộ nhớ reservoir `O(KD)`).
-- [ ] Poster một trang portrait A2, số liệu có W&B runs.
-- [ ] Mọi thành viên giải thích được artifact ở poster workshop.
-
-Trạng thái cập nhật 18/11/2026: phần code, dữ liệu Đợt 1 (8/16 bộ Table 1, 1.275 runs W&B online) và 9 slide của TV3 đã hoàn tất; còn bước ghép deck chung TV1+TV2+TV3, QA Slide Show và nộp Moodle.
+- [x] **Hạ tầng chung TV3:** `src/evaluation/tracking.py` hỗ trợ `tags` Lab 2 và `artifact_files`; `src/evaluation/metrics.py` bổ sung `class_recall`, `balanced_accuracy`, `minority_recall`; tạo `scripts/plot_lab2_style.py` đồng bộ font/bảng màu Poster V3; tạo `scripts/build_lab2_run_index.py` & `results/lab2/run-index.csv`.
+- [x] **Phê bình lý thuyết (nhóm):** Đã có `docs/critical-analysis/tv1-theory.md` (TV1), `docs/critical-analysis/tv2-complexity.md` (TV2) và `docs/critical-analysis/tv3-imbalance.md` (TV3) — đáp ứng tối thiểu 3 strengths, 3 weaknesses lý thuyết, 3 future directions gắn với từng limitation.
+- [x] **Code & Unit Tests Lab 2:** `tests/test_drift.py` (TV1), `tests/test_scaling.py` (TV2), `tests/test_imbalance.py` (TV3) toàn bộ pass offline.
+- [x] **Thí nghiệm W3 (5 seeds cục bộ):** Đã chạy đủ seeds `42–46` trên `w8a` & `sst2` (`pac`, `fsol`) tại `results/lab2/imbalance-local/` (`400` dòng imbalance + `80` dòng tuning_control, `completed_local`) kèm biểu đồ SVG/PNG 300 DPI.
+- [x] **QA rà soát code W1/W2 (TV3):** Đã kiểm tra `experiments/run_drift_analysis.py` và `experiments/run_scaling_analysis.py`: đều cố định seeds `42–46`, ghim project `wrs-reproduction-group8`, đúng tags Lab 2 (`lab2-empirical-demo` + `weakness-drift`/`weakness-scaling`) và không fallback offline ngầm khi chạy full online. *(Ghi nhận: biểu đồ riêng của W1/W2 hiện chưa gọi `scripts/plot_lab2_style.py`)*.
+- [ ] **Sync W&B Online (W1, W2, W3):** Chưa chạy do máy chưa đăng nhập `wandb login` (`.env` chưa cấu hình). Cần chạy online cho W1, W2, W3 rồi chạy lại `scripts/build_lab2_run_index.py`.
+- [ ] **Họp Hard Freeze & Poster A2 cuối (`poster/poster_a2.pptx`):** Chốt 2 trục weakness đưa lên Poster (trục còn lại nằm tại `README.md`), gỡ nhãn DRAFT trên `poster/poster_a2_v3.pptx`, gắn public W&B URLs thật, nhúng/kiểm tra font tiếng Việt, TV1 duyệt học thuật & IEEE citations.
+- [ ] **QA cứng trước nộp Moodle:** Mở từng link W&B trên Poster bằng trình duyệt ẩn danh đối chiếu khớp 100%, xuất PDF A2 phóng to 100% kiểm tra tràn lề/overlap, kiểm tra 1 file `poster/poster_a2.pptx` trên Moodle, và luyện thuyết trình 5 phút + hỏi vặn chéo vai.

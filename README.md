@@ -54,6 +54,7 @@ IntroML-StudyingAboutWRSpaper/
 - [Phương pháp và WAT (TV2)](src/wat/README.md) · [Tài liệu TV2](docs/TV2/tv2-method.md) · [Slide TV2](slides/tv2.pptx)
 - [Chạy code TV3 và thiết lập W&B](docs/tv3-running.md) · [Tiến độ TV3](docs/tv3-progress.md) · [Slide TV3 hoàn chỉnh](slides/tv3_experiments.pptx)
 - [Kế hoạch 16 bộ & phạm vi](docs/full-scope.md) · [Protocol thực nghiệm](docs/experiment-protocol.md) · [W&B và bằng chứng](docs/tracking.md)
+- [Phê bình lý thuyết & W1 (TV1)](docs/critical-analysis/tv1-theory.md) · [Phê bình formulation/W2 (TV2)](docs/critical-analysis/tv2-complexity.md) · [Phê bình imbalance/W3 (TV3)](docs/critical-analysis/tv3-imbalance.md) · [Poster A2 draft (TV2)](poster/README.md)
 - [Hướng dẫn đóng góp](CONTRIBUTING.md) · [Review TV1 / TV2](docs/reviews/tv1-tv2-2026-11-14.md)
 
 Nguồn bài: [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/38d88c3296eafb09d3971d091a19cf6b-Abstract-Conference.html) · [Repo tác giả](https://github.com/FutureComputing4AI/Weighted-Reservoir-Sampling-Augmented-Training).
@@ -62,9 +63,9 @@ Nguồn bài: [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/p
 
 | Thành viên | Vai trò | Trạng thái |
 |---|---|---|
-| Nguyên / TV1 | Background, theory, PAC / FSOL; slides 01-11 | Code PAC/FSOL đã tích hợp, 4 tests pass; có `slides/TV1.pptx` (cần đổi tên `tv1_background_theory.pptx` & chốt ranh giới Slide 12) |
-| Tùng / TV2 | WRS / WAT, training / inference; slides 12-21 | Đã merge `src/wat/` (`reservoir.py`, `wat.py`), `tests/test_wat.py`, `docs/TV2/` (2 PNG) và `slides/tv2.pptx` (cần đánh lại số slide & thêm citation) |
-| TienManhHuynh / TV3 | Dữ liệu, metrics, experiments, W&B; slides 22-30; tích hợp | Đã hoàn tất 8/16 bộ Đợt 1 (**1.275 runs online W&B**), `run_ablations.py`, `aggregate_batch1.py`, bảng/plots, đối chiếu code tác giả và `slides/tv3_experiments.pptx` |
+| Nguyên / TV1 | Background, theory, PAC / FSOL; Lab 2 Theory & W1 | Lab 1 xong (`PAC`, `FSOL`, `slides/TV1.pptx`); Lab 2 đã có [tv1-theory.md](docs/critical-analysis/tv1-theory.md), `experiments/run_drift_analysis.py`, `tests/test_drift.py` và smoke seed 42 (`results/lab2/drift-smoke-03/`); chờ chạy 5 seeds online W&B |
+| Tùng / TV2 | WRS / WAT; Lab 2 Complexity, W2 & Poster Lead | Lab 1 xong (`src/wat/`, `slides/tv2.pptx`, ghép `slides/summary.pptx`); Lab 2 đã có `src/wat/incremental.py`, [tv2-complexity.md](docs/critical-analysis/tv2-complexity.md), `experiments/run_scaling_analysis.py`, `tests/test_scaling.py`, smoke (`results/lab2/smoke-w2-verified/`) và 3 bản nháp Poster A2 (`poster/poster_a2_v3.pptx`); chờ chạy 550 runs online W&B & chốt poster cuối |
+| TienManhHuynh / TV3 | Data, metrics, runners, W&B; Lab 2 Infra, W3, README & QA | Lab 1 xong (8/16 bộ, **1.275 runs W&B online**, `slides/tv3_experiments.pptx`); Lab 2 đã xong hạ tầng (`tracking.py` tags, `metrics.py`, `scripts/plot_lab2_style.py`), script & test W3 (`run_imbalance_analysis.py`, `tests/test_imbalance.py`), [tv3-imbalance.md](docs/critical-analysis/tv3-imbalance.md), 5 seeds cục bộ (`results/lab2/imbalance-local/`, 480 rows) và `results/lab2/run-index.csv`; chờ `wandb login` để sync online và QA Poster cuối |
 
 
 
@@ -108,6 +109,7 @@ Chạy toàn bộ kiểm thử bằng `python -m pytest -q` (hoặc `python -m p
   - `wandb`: theo dõi từng lượt chạy và đồng bộ 1.275 runs công khai lên Weights & Biases theo yêu cầu tracking của môn (`src/evaluation/tracking.py`).
   - `huggingface_hub` và `pyarrow`: tải tự động có ghim commit SHA/SHA256 các bộ dữ liệu từ Hugging Face và đọc file Parquet cho `stanfordnlp/sst2` (`src/data/loader.py`).
   - `python-dotenv`: nạp biến cấu hình `WANDB_PROJECT`/`WANDB_ENTITY` từ `.env` cục bộ, tránh ghi cứng thông tin tài khoản vào mã nguồn (`experiments/*.py`, `scripts/run_batch1.py`).
+  - `psutil` (`[dev,lab2]` trong `pyproject.toml`): lấy mẫu RSS tiến trình mỗi 5 ms trong benchmark W2 (`experiments/run_scaling_analysis.py`) để phân biệt bộ nhớ tiến trình với `tracemalloc`.
 
 Mỗi run đều ghi `environment.json` (phiên bản thư viện thật và commit SHA); danh sách gói phát triển tham chiếu nằm trong [requirements-tv3-dev.lock.txt](requirements-tv3-dev.lock.txt).
 
@@ -130,6 +132,39 @@ Input: features dense/sparse, nhãn -1/+1 và config/seed. Loader kiểm tra sha
 | Label noise bổ sung (`0%, 5%, 10%, 20%, 30%`) | `experiments/run_noise_analysis.py`, `scripts/run_batch1.py --suite noise` | [W8A PAC 30% noise](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o) · [SST-2 FSOL 30% noise](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/by7grnde) | Tại 30% nhiễu trên `w8a`, WRS giữ `96.45%–96.55%` accuracy trong khi baseline tụt còn `60.23%–61.07%` |
 | Tổng hợp, Wilcoxon & đối chiếu code tác giả | `scripts/aggregate_batch1.py`, `experiments/compare_reference.py` | Liên kết qua [run-index.csv](results/batch1/run-index.csv) & [reference_comparison.csv](results/batch1/reference_comparison.csv) | Định vị 4 điểm rẽ nhánh với repo tác giả (`top_acc - 0.025`, bias thiếu `+1` ở `||x||^2`, `loss > 1e-4`, `sign(0)=0`) |
 | EMBER / Non-PA (Appendix C/E) & 8 bộ lớn | Chưa triển khai runner cho App. C/E | Trạng thái `planned` trong [coverage.csv](results/coverage.csv) | Hoãn do giới hạn RAM |
+
+---
+
+## Lab 2 — Critical Analysis & Empirical Demonstration (Tách riêng khỏi Lab 1)
+
+> **Lưu ý minh bạch:** Toàn bộ số liệu Lab 2 bên dưới tách biệt hoàn toàn với 1.275 runs reproduction của Lab 1. Hiện tại máy chưa đăng nhập W&B (`wandb login`), nên các runs W1/W2 smoke và W3 5-seed (`results/lab2/imbalance-local/`) đang ở trạng thái cục bộ (`development_local` / `completed_local`) và **chưa có public W&B URLs** trong [results/lab2/run-index.csv](results/lab2/run-index.csv).
+
+### Bảng ánh xạ thí nghiệm & W&B (Lab 2)
+
+| Experiment | Script | Public W&B Run URLs / Trạng thái | Kết quả ngắn gọn (1 dòng) |
+|---|---|---|---|
+| W1 — Concept Drift (`none`, `abrupt`, `gradual`) | `experiments/run_drift_analysis.py` | Chưa có URL online (`results/lab2/drift-smoke-03/` là smoke 1 seed, 90 dòng; tags dự kiến: `lab2-empirical-demo`, `weakness-drift`) | Smoke Gaussian (seed 42): sau abrupt drift, Base PAC đạt `86.68%` balanced acc còn WAT-Standard tụt còn `23.43%` |
+| W2 — Reservoir Memory & Aggregation Scaling | `experiments/run_scaling_analysis.py`, `scripts/summarize_scaling.py` | Chưa có URL online (`results/lab2/smoke-w2-verified/` là smoke 10 runs; tags dự kiến: `lab2-empirical-demo`, `weakness-scaling`) | Smoke `synthetic D=300`: `resident_bytes` tăng đúng `8KD` (`2,400 -> 9,600` bytes từ `K=1` lên `4`); chưa chạy full 550 runs |
+| W3 — Class Imbalance (`95:5`, `99:1`, `class_clustered`) | `experiments/run_imbalance_analysis.py` | Chưa có URL online (đã chạy đủ **5 seeds 42–46 cục bộ** tại `results/lab2/imbalance-local/`, 400 dòng `completed_local`; tags cấu hình: `lab2-empirical-demo`, `weakness-imbalance`) | `w8a` `class_clustered`: WAT giữ raw acc `97.2%` nhưng Minority Recall sụt còn `7.64%–9.92%` (`Base` `~98.5%`); `sst2` `95:5`: WAT-Standard giảm `-10.71 pp` Minority Recall với PAC |
+| W3 — Tuning Policy Control (`Validation-only` vs App. B.2) | `experiments/run_imbalance_analysis.py --suite tuning_control` | Chưa có URL online (đã chạy đủ **5 seeds 42–46 cục bộ** tại `results/lab2/imbalance-local/`, 80 dòng `completed_local`) | `sst2`: luật `top_acc - 0.025` chọn Base yếu hơn, thổi phồng `Δ(WAT−Base)` từ `+0.91..+1.14 pp` lên `+2.62..+2.82 pp`; `w8a` FSOL: `+2.23 pp` raw acc nhưng `-9.07 pp` Minority Recall |
+
+### Điểm yếu thứ 3 (Weakness #3 — Tài liệu & Bằng chứng 5 seeds)
+
+Xem phân tích đầy đủ tại [docs/critical-analysis/tv3-imbalance.md](docs/critical-analysis/tv3-imbalance.md).
+
+- **Lập luận lý thuyết:** Bộ đếm *survival* `s` (và trọng số mũ `exp(s)`) trong Algorithm 1 tích lũy theo độ dài chuỗi *passive* liên tiếp. Dưới luồng mất cân bằng lớp với tỷ lệ lớp thiểu số `p << 0.5`, một vector thiên lệch lớp đa số có kỳ vọng chuỗi *passive* `E[s] = (1 - p) / p` (`19` ở `95:5`, `99` ở `99:1`). Trên luồng non-i.i.d. gom cụm theo lớp (`class_clustered`), các khối thuần lớp đa số vi phạm giả định i.i.d. của Theorems 1–4, thổi phồng `mean_reservoir_survival` và khóa reservoir vào các snapshot thiên lệch lớp đa số; VZ tiếp tục xóa đặc trưng hiếm của lớp thiểu số. Đồng thời, chính sách tuning Appendix B.2 trên tập test làm phóng đại lợi thế của WAT trên một số bộ dữ liệu.
+- **Số liệu đo 5 seeds (`42–46`, `completed_local`, `K=64`):**
+  - `sst2` `imbalance_95_5`: `PAC` `Base` Minority Recall `27.69 ± 2.49%` vs `WAT-Standard` `16.98 ± 1.35%` vs `WAT-Std-VZ` `15.92 ± 1.51%`; `FSOL` giảm từ `23.61 ± 2.07%` xuống `15.31 ± 0.50%` (`WAT-Standard`) và `13.84 ± 0.58%` (`WAT-Std-VZ`).
+  - `w8a` `imbalance_99_1`: `FSOL` `Base` Balanced Accuracy `73.09 ± 2.10%` (MinRecall `46.68 ± 4.29%`) vs `WAT-Standard` `70.25 ± 1.02%` (MinRecall `40.86 ± 2.01%`).
+  - `w8a` `class_clustered`: `mean_reservoir_survival` tăng từ `12.40` lên `30.73` (`PAC`) và `26.37` lên `120.88` (`FSOL`); `WAT` chỉ đạt `53.79%–54.94%` Balanced Accuracy và `7.64%–9.92%` Minority Recall dù Raw Accuracy đạt `97.18%–97.27%`.
+  - Biểu đồ đồng bộ style Poster (`scripts/plot_lab2_style.py`): [PAC Imbalance](results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_pac.png) · [FSOL Imbalance](results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_fsol.png) · [Tuning Control](results/lab2/imbalance-local/plots/w3_tuning_policy_comparison.png).
+- **Hướng phát triển (#3):** *Class-Balanced / Cost-Sensitive Survival Weighting* (chuẩn hóa đóng góp *passive* theo nghịch đảo tần suất lớp), *Minority-Aware VZ Guard*, và *Strict Validation-Only Tuning* theo Balanced Accuracy.
+- **Lệnh đồng bộ online W&B cho W3 (chạy sau `python -m wandb login`):**
+
+```powershell
+.\.venv\Scripts\python.exe experiments/run_imbalance_analysis.py --datasets w8a sst2 --learners pac fsol --seeds 42 43 44 45 46 --wandb-mode online --wandb-entity YOUR_ENTITY --output results/lab2/imbalance-online
+.\.venv\Scripts\python.exe scripts/build_lab2_run_index.py
+```
 
 
 
