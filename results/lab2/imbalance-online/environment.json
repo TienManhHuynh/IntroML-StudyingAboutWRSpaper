@@ -1,0 +1,16 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "git_commit": "ed08094452ed354a34c39ddb91ccf8093830d007",
+  "dirty": false,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "wandb": "0.31.2",
+    "huggingface-hub": "2.5.0",
+    "pyarrow": "26.0.1"
+  },
+  "scope": "W3 Lab 2 class imbalance, non-i.i.d. class-clustered stream, and tuning-policy control"
+}

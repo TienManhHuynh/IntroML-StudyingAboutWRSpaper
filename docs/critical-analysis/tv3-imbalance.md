@@ -2,7 +2,7 @@
 
 **Người phụ trách:** Huỳnh Tiến Mạnh (TV3) — 24TNT1, Nhóm 8  
 **Paper:** S. Wu, F. Lu, E. Raff, and J. Holt, *Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling*, NeurIPS 2024 ([paper](../../papers/wrs-neurips2024.pdf)).  
-**Trạng thái bằng chứng:** Đã hoàn tất chạy **5 seeds (`42–46`) ở chế độ cục bộ (`completed_local`)** tại [imbalance-local](../../results/lab2/imbalance-local/) trên các nguồn Hugging Face đã ghim (`w8a`, `sst2`). **Chưa đồng bộ online lên W&B** do môi trường hiện tại chưa đăng nhập tài khoản W&B (`wandb login`); không coi kết quả cục bộ này là bằng chứng đã công khai cho tới khi hoàn tất đồng bộ và xác minh URL public.
+**Trạng thái bằng chứng:** Đã hoàn tất chạy **5 seeds (`42–46`) và đồng bộ 100% online lên W&B (`160` runs `completed_online`, tags `lab2-empirical-demo`, `weakness-imbalance`)** tại [imbalance-online](../../results/lab2/imbalance-online/) trên các nguồn Hugging Face đã ghim (`w8a`, `sst2`). Toàn bộ URLs được lập chỉ mục tại [run-index.csv](../../results/lab2/run-index.csv).
 
 ---
 
@@ -45,9 +45,14 @@ Gắn trực tiếp với từng cơ chế gây lỗi của Weakness #3:
 
 ---
 
-## 3. Bằng chứng thực nghiệm 5 seeds (`w8a`, `sst2`, `seeds 42–46`, cục bộ)
+## 3. Bằng chứng thực nghiệm 5 seeds (`w8a`, `sst2`, `seeds 42–46`, online W&B)
 
-Toàn bộ số liệu bên dưới được trích nguyên văn (làm tròn 2 chữ số phần trăm) từ [imbalance_grouped.csv](../../results/lab2/imbalance-local/imbalance_grouped.csv) và [tuning_grouped.csv](../../results/lab2/imbalance-local/tuning_grouped.csv), dùng `K=64`, `gamma=0.9`, cấu hình `PAC`/`FSOL` đã tuning từ Lab 1 (`results/tuning/`).
+Toàn bộ số liệu bên dưới khớp 100% với bản chạy online tại [imbalance_grouped.csv](../../results/lab2/imbalance-online/imbalance_grouped.csv) và [tuning_grouped.csv](../../results/lab2/imbalance-online/tuning_grouped.csv), dùng `K=64`, `gamma=0.9`, cấu hình `PAC`/`FSOL` đã tuning từ Lab 1 (`results/tuning/`). Các run W&B public đại diện (seed 42):
+
+- `w8a` `PAC`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/dbu2ok9e) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/nuslax19) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/8i1tyrbk) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/yhiyvm67) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/l50l4cms)
+- `w8a` `FSOL`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/9nkuan4p) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/k2477065) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/qloyk49z) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ty8c3v7d) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/s99mn2t9)
+- `sst2` `PAC`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/r1if04rm) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/tsdi6p8g) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/pz3z20he) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/46z28m09) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/bhxxw6b2)
+- `sst2` `FSOL`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/yuc3lxsn) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/4zqq1d9a) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/892deaei) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/y0u61wba) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/pvlcn9tt)
 
 ### 3.1. Bảng kết quả Suite 1 — Imbalance & Class-Clustered Stream (Mean ± 1 SD, 5 seeds)
 
@@ -107,13 +112,13 @@ Toàn bộ số liệu bên dưới được trích nguyên văn (làm tròn 2 c
 
 ### 3.3. Biểu đồ & Tái tạo
 
-- [Biểu đồ Imbalance PAC (SVG)](../../results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_pac.svg) · [PNG 300 DPI](../../results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_pac.png)
-- [Biểu đồ Imbalance FSOL (SVG)](../../results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_fsol.svg) · [PNG 300 DPI](../../results/lab2/imbalance-local/plots/w3_imbalance_balanced_recall_fsol.png)
-- [Biểu đồ Tuning Policy Control (SVG)](../../results/lab2/imbalance-local/plots/w3_tuning_policy_comparison.svg) · [PNG 300 DPI](../../results/lab2/imbalance-local/plots/w3_tuning_policy_comparison.png)
+- [Biểu đồ Imbalance PAC (SVG)](../../results/lab2/imbalance-online/plots/w3_imbalance_balanced_recall_pac.svg) · [PNG 300 DPI](../../results/lab2/imbalance-online/plots/w3_imbalance_balanced_recall_pac.png)
+- [Biểu đồ Imbalance FSOL (SVG)](../../results/lab2/imbalance-online/plots/w3_imbalance_balanced_recall_fsol.svg) · [PNG 300 DPI](../../results/lab2/imbalance-online/plots/w3_imbalance_balanced_recall_fsol.png)
+- [Biểu đồ Tuning Policy Control (SVG)](../../results/lab2/imbalance-online/plots/w3_tuning_policy_comparison.svg) · [PNG 300 DPI](../../results/lab2/imbalance-online/plots/w3_tuning_policy_comparison.png)
 
-Để đồng bộ kết quả lên W&B public sau khi đăng nhập (`python -m wandb login`), chạy:
+Lệnh tái tạo online W&B đã dùng:
 ```powershell
-.\.venv\Scripts\python.exe experiments/run_imbalance_analysis.py --datasets w8a sst2 --learners pac fsol --seeds 42 43 44 45 46 --wandb-mode online --wandb-entity YOUR_ENTITY --output results/lab2/imbalance-online
+.\.venv\Scripts\python.exe experiments/run_imbalance_analysis.py --datasets w8a sst2 --learners pac fsol --seeds 42 43 44 45 46 --wandb-mode online --wandb-entity tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm --output results/lab2/imbalance-online
 .\.venv\Scripts\python.exe scripts/build_lab2_run_index.py
 ```
 
@@ -122,4 +127,4 @@ Toàn bộ số liệu bên dưới được trích nguyên văn (làm tròn 2 c
 ## 4. Tham chiếu
 
 [1] S. Wu, F. Lu, E. Raff, and J. Holt, "Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling," *Advances in Neural Information Processing Systems*, 2024.  
-[2] Nhóm 8, [experiments/run_imbalance_analysis.py](../../experiments/run_imbalance_analysis.py), [tests/test_imbalance.py](../../tests/test_imbalance.py), [imbalance_grouped.csv](../../results/lab2/imbalance-local/imbalance_grouped.csv), [tuning_grouped.csv](../../results/lab2/imbalance-local/tuning_grouped.csv).
+[2] Nhóm 8, [experiments/run_imbalance_analysis.py](../../experiments/run_imbalance_analysis.py), [tests/test_imbalance.py](../../tests/test_imbalance.py), [imbalance_grouped.csv](../../results/lab2/imbalance-online/imbalance_grouped.csv), [tuning_grouped.csv](../../results/lab2/imbalance-online/tuning_grouped.csv).

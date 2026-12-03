@@ -19,6 +19,9 @@ results/raw/
 results/plans/
 results/lab2/*/imbalance/
 results/lab2/*/tuning_control/
+results/lab2/drift-online/drift_curves.csv
+results/lab2/drift-online/*-4[2-6]/
+results/lab2/scaling-online/run-*.json
 checkpoints/
 tmp/
 .chart-data-*/
