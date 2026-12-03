@@ -1,8 +1,8 @@
 # TV1 — Phê bình lý thuyết và giả thuyết W1
 
-**Người phụ trách:** Hà Huy Nguyên — 24TNT1, Nhóm 8  
-**Paper:** *Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling*, NeurIPS 2024.  
-**Trạng thái:** Bản phân tích phục vụ Critical Analysis. Đã có thí nghiệm chạy thử (smoke) một seed; chưa có kết quả W1 đủ 5 seeds trên W&B. Không coi các quan sát smoke là bằng chứng hoàn tất Empirical Demonstration.
+**Người phụ trách:** Hà Huy Nguyên — 24TNT1, Nhóm 8
+**Paper:** *Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling*, NeurIPS 2024.
+**Trạng thái cập nhật 03/12/2026:** Đã tổng hợp W1 từ 450 dòng kết quả, tương ứng 90 paired runs và đủ seeds 42–46. CSV ghi `completed_online` và có URL; đã đối chiếu với run-index nội bộ. Đã mở 10/10 W1 run links dùng trên poster khi chưa đăng nhập; chưa kiểm tra toàn bộ 90 URLs/artifacts. Xem [QA chung](../reviews/milestone3-qa.md). Bản này cập nhật nội dung học thuật; chưa phải xác nhận poster đã đủ điều kiện nộp.
 
 ## 1. Ba điểm mạnh của phương pháp
 
@@ -12,11 +12,24 @@ WAT dùng thời gian tồn tại (survival time) của một phiên bản trọ
 
 Lợi ích là giảm nhu cầu giữ một tập dữ liệu riêng và đánh giá nhiều phiên bản trên tập đó. Tuy nhiên, điều này chỉ nói về cơ chế lựa chọn ứng viên. Nó không có nghĩa các siêu tham số của toàn bộ hệ thống không cần validation, và cũng không bảo đảm survival luôn phản ánh đúng chất lượng trên dữ liệu mới.
 
+**Bằng chứng Lab 1 — ổn định trước nhiễu nhãn.** Trên w8a/PAC, nhiễu nhãn train 30%, accuracy trên test sạch tăng từ **60.23 ± 11.12%** ở Base lên **96.45 ± 0.25%** ở WAT (mean ± sample SD, 5 seeds). Đây là bằng chứng cho ích lợi thực nghiệm của cơ chế lựa chọn/tổ hợp trong cấu hình này, không chứng minh survival luôn là đại diện đúng của risk hoặc tách riêng tác dụng của sampling khỏi averaging. [4] [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7mbaow9o) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ee27xbes) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/2fggi7d1) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ktsbwxb6) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ybeulev2)
+
 ### 1.2. Giới hạn số nghiệm lưu lại thay vì giữ toàn bộ lịch sử
 
 Reservoir giữ tối đa K phiên bản trọng số. Khi K và số chiều D được cố định, dung lượng lưu các nghiệm không tăng theo chiều dài luồng dữ liệu. Đây là lợi ích so với việc giữ tất cả phiên bản đã xuất hiện để lựa chọn hoặc tổ hợp về sau. [1, Algorithm 1, Section 5]
 
 Cần phân biệt “giới hạn theo chiều dài luồng” với “dùng ít RAM trong mọi tình huống”. Nếu lưu vector đặc, phần trọng số trong reservoir vẫn cần bộ nhớ O(KD). Khi D hoặc K lớn, chi phí này có thể đáng kể. Phân tích và kiểm chứng chi phí tài nguyên thuộc trục W2 của TV2.
+
+**Bằng chứng Lab 1 — sử dụng reservoir hữu hạn.** Trên w8a/PAC, Standard sampling, simple averaging, không VZ, sweep K cho kết quả sau. Điều này cho thấy nhóm đã vận hành các budget hữu hạn; giới hạn dung lượng theo T đến từ Algorithm 1, không được suy ra từ accuracy. CSV Lab 1 không đo peak RAM cho sweep này; không gọi bảng dưới là chứng minh RAM không đổi. [4]
+
+| K | Test accuracy (%) — mean ± 1 SD | W&B của cả 5 seeds |
+|---|---:|---|
+| 1 | 98.11 ± 0.17 | [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/7ut8u7ku) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/1l2e2970) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ekr2beew) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/mu4bufkg) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/lmpnd2nl) |
+| 4 | 98.18 ± 0.10 | [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/kjtivy4r) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/13g8ajc1) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/on2ot5s3) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/0lev4g04) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/85m822o4) |
+| 16 | 98.19 ± 0.10 | [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/dsl12bq8) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/st9p3bb1) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/vwvxnesx) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/df6nkood) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/9ygsanc7) |
+| 64 | 98.23 ± 0.12 | [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ypocloq6) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/0yufqt5t) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/t2wo8jp4) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/bcdez88c) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/tc9vcnd5) |
+
+Không kết luận tăng K luôn tốt hơn: bảng này chỉ là một dataset/learner và không có kiểm định khẳng định xu hướng tổng quát.
 
 ### 1.3. Có thể gộp nhiều nghiệm thành một bộ phân loại tuyến tính
 
@@ -24,7 +37,9 @@ Với simple averaging hoặc weighted averaging, các vector được giữ có
 
 Lợi ích này gắn với cấu trúc tuyến tính của mô hình. Việc tổng hợp vector vẫn có chi phí; nếu thực hiện lại mỗi lần yêu cầu suy luận, chi phí đó cần được tính riêng. Ngoài ra, có thể lấy trung bình trọng số không đồng nghĩa accuracy của tổ hợp luôn cao hơn từng mô hình thành phần.
 
-Ba điểm mạnh trên có căn cứ từ mô tả phương pháp. Bản này chưa dùng số liệu Lab 1 làm bằng chứng bổ sung cho strengths; khi bổ sung, mỗi số liệu phải đi kèm cấu hình và W&B run URL tương ứng.
+**Bằng chứng Lab 1 — tái sử dụng với learner khác.** Ở w8a/FSOL, cùng mức nhiễu train 30%, accuracy test sạch là **61.07 ± 15.59%** cho Base và **96.55 ± 0.28%** cho WAT. Cùng với PAC ở mục 1.1, kết quả hỗ trợ tính dùng lại được của wrapper trên hai learner đã thử; không suy rộng sang mọi thuật toán online. [4] [seed 42](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/p5lz88dq) · [seed 43](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/wso6cq8d) · [seed 44](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/rwlaj8pu) · [seed 45](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/uz26i2mf) · [seed 46](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/5twnmf7b)
+
+Tính “một predictor tuyến tính sau aggregation” có căn cứ đại số: `(mean_j w_j)^T x = mean_j (w_j^T x)` với simple averaging, trước VZ; không đồng nhất với majority vote của các nhãn. Đã đối chiếu đường gọi `get_weights()`/`predict()` trong code nhóm. Lab 1 không có phép đo riêng latency suy luận để khẳng định tăng tốc K lần. Ba strengths cần đọc kèm đúng phạm vi bằng chứng, không dùng một chỉ số accuracy để chứng minh chi phí bộ nhớ hay thời gian.
 
 ## 2. Giả định và giới hạn của các định lý
 
@@ -85,7 +100,7 @@ Một nghiệm có thể sống lâu vì phù hợp với quy luật dữ liệu
 
 Cơ chế lấy mẫu của WAT ưu tiên theo survival, không trực tiếp giảm trọng số chỉ vì nghiệm đã cũ. Nếu các nghiệm cũ tiếp tục chiếm phần đáng kể trong reservoir, vector tổ hợp có thể thích nghi chậm dù learner nền đang học theo quy luật mới.
 
-Tác giả đã thừa nhận hạn chế phân phối thay đổi trong Section 5. Đóng góp dự kiến của nhóm là thiết kế thí nghiệm để định lượng mức suy giảm, quá trình thay thế nghiệm cũ và khả năng phục hồi; không nhận đây là một hạn chế hoàn toàn mới do nhóm phát hiện. [1, Section 5]
+Tác giả đã thừa nhận hạn chế phân phối thay đổi trong Section 5. Đóng góp của thí nghiệm nhóm là thiết kế thí nghiệm để định lượng mức suy giảm, quá trình thay thế nghiệm cũ và khả năng phục hồi; không nhận đây là một hạn chế hoàn toàn mới do nhóm phát hiện. [1, Section 5]
 
 ### 3.2. Giả thuyết đo được
 
@@ -106,7 +121,7 @@ Giả thuyết này có thể không được hỗ trợ ở một số cấu h�
 | Drift từ từ | Tăng xác suất đảo nhãn từ 0 lên 1 trong đoạn 50–70% luồng |
 | Quan sát cơ chế | Tỷ lệ nghiệm sinh trước drift còn được giữ và tuổi trung bình của nghiệm |
 | Phạm vi smoke | 1.200 mẫu, seed 42 |
-| Phạm vi chính thức dự kiến | 6.000 mẫu, seeds 42–46, theo protocol V2 nếu nhóm giữ cấu hình này |
+| Phạm vi đã ghi nhận | 90 paired runs, seeds 42–46; mốc drift 3.000, cuối gradual 4.200; phù hợp luồng 6.000 mẫu theo runner |
 
 Trên w8a và sst2, đây là drift nhân tạo bằng thay đổi ngữ nghĩa nhãn trên đặc trưng dữ liệu thật. Không mô tả nó như một biến đổi tự nhiên của dữ liệu gốc. Đảo nhãn còn làm thay đổi tỷ lệ lớp khi dữ liệu lệch lớp; thí nghiệm này chưa cô lập mọi loại distribution shift.
 
@@ -138,46 +153,67 @@ Một hướng khác là dùng tín hiệu thay đổi từ lỗi dự đoán ho
 
 Đánh đổi gồm báo động giả, phát hiện muộn và chi phí theo dõi. Cần so sánh thêm chất lượng trong luồng không drift để tránh đổi sự ổn định lấy khả năng phản ứng quá nhạy. Đây cũng là hướng phát triển, không phải kết quả cải tiến đã hoàn tất.
 
-Hai hướng này cùng trả lời W1. Trục hạn chế thứ hai của poster chung cần được nhóm lập luận và kiểm chứng riêng, chẳng hạn W2 do TV2 phụ trách; không coi hai cách sửa W1 là hai hạn chế độc lập.
+Hai hướng này cùng trả lời W1, không phải hai hạn chế độc lập. Đề xuất poster chung chọn W1 + W3 (mất cân bằng lớp/thứ tự gom cụm); dùng hướng quên theo thời gian cho W1 và tín hiệu lựa chọn cân bằng lớp cho W3. W2 được trình bày riêng trong README khi nhóm chốt phương án này.
 
-## 5. Trạng thái kiểm chứng và giới hạn kết luận
+## 5. Kết quả W1 chính thức và giới hạn kết luận
 
-### 5.1. Bằng chứng hiện có
+### 5.1. Phạm vi, nguồn và cách tổng hợp
 
-Thư mục [drift-smoke-03](../../results/lab2/drift-smoke-03/) có 18 trial: 3 datasets × 2 learners × 3 scenarios. Mỗi trial so sánh 5 phương pháp, tạo tổng cộng 90 dòng trong [drift_summary.csv](../../results/lab2/drift-smoke-03/drift_summary.csv). Tất cả mang trạng thái development_local, seed 42 và chưa có W&B run URL. [3]
+Nguồn số: [drift-online/drift_summary.csv](../../results/lab2/drift-online/drift_summary.csv), không phải smoke. Có **3 datasets × 2 learners × 3 scenarios × 5 seeds = 90 paired runs**, mỗi run ghi cả 5 phương pháp, thành **450 dòng**, không phải 450 runs độc lập. Đã kiểm tra đủ mọi tổ hợp, không trùng khóa, cùng stream hash giữa các phương pháp/learners của mỗi dataset–scenario–seed và khớp URL/metric trong run-index. [3]
 
-Environment lưu commit b9c088dbaf89572e44e4d76f2b27b2aec4a805d7, git_dirty=true và checksum source. Vì lượt chạy dùng code chưa commit hết, không thể coi riêng commit này đã xác định toàn bộ phiên bản tạo kết quả. Cần giữ config, environment và source tương ứng; commit V2 trước lượt chạy chính thức.
+Mỗi số dưới đây là **balanced accuracy tính từ toàn bộ dự đoán thuộc đoạn sau cuối transition của từng seed**, sau đó lấy trung bình và sample SD (`ddof=1`) trên 5 seeds. Không phải trung bình các cửa sổ rolling, không phải accuracy cuối cùng, không phải confidence interval. Kịch bản không drift dùng nửa sau luồng làm đối chứng. Lab 1 dùng test accuracy, Lab 2 dùng prequential balanced accuracy; không đặt hai loại số liệu vào cùng một phép so sánh.
 
-### 5.2. Quan sát sơ bộ
+[Grouped CSV đầy đủ](../../results/lab2/tv1-w1-review/grouped.csv) có cả 5 phương pháp, mọi scenario và 5 URL cho mỗi hàng. [Danh sách 90 paired run URLs](../../results/lab2/tv1-w1-review/w1-run-links.csv) ánh xạ dataset/learner/scenario/seed. Các bảng dưới rút gọn còn Base và hai WAT để dễ đọc.
 
-Bảng dưới lấy balanced accuracy trung bình của toàn đoạn sau drift đột ngột. Đơn vị là phần trăm, làm tròn hai chữ số; đây không phải giá trị cửa sổ cuối, không phải trung bình 5 seeds và không phải số liệu paper. [3]
+### 5.2. Drift đột ngột trên ba nguồn dữ liệu
 
-| Dataset | Learner | Base | WAT Standard | WAT Exponential |
+| Dataset | Learner | Base (%) | WAT Standard (%) | WAT Exponential (%) |
 |---|---|---:|---:|---:|
-| synthetic | PAC | 86.68% | 23.43% | 15.00% |
-| synthetic | FSOL | 78.20% | 6.62% | 6.95% |
-| w8a | PAC | 50.61% | 42.81% | 41.09% |
-| w8a | FSOL | 49.16% | 45.37% | 43.15% |
-| sst2 | PAC | 46.69% | 38.15% | 38.61% |
-| sst2 | FSOL | 43.69% | 42.93% | 41.81% |
+| synthetic | PAC | 93.59 ± 0.47 | 7.36 ± 7.39 | 6.62 ± 4.49 |
+| synthetic | FSOL | 89.36 ± 0.69 | 7.08 ± 7.85 | 4.16 ± 3.80 |
+| w8a | PAC | 64.32 ± 1.53 | 26.72 ± 5.64 | 27.79 ± 7.57 |
+| w8a | FSOL | 53.46 ± 1.40 | 29.45 ± 3.69 | 30.44 ± 4.45 |
+| sst2 | PAC | 53.03 ± 1.35 | 29.25 ± 0.24 | 30.88 ± 1.18 |
+| sst2 | FSOL | 49.01 ± 1.54 | 32.76 ± 1.26 | 33.40 ± 1.60 |
 
-Trong Gaussian, Base và các đối chứng dùng thông tin gần đây thích nghi tốt hơn WAT trong lượt thử. Điều này phù hợp với giả thuyết W1 trong stress test đảo quy luật đang xét.
+**Cách đọc.** Trên synthetic/PAC, WAT Standard thấp hơn Base 86,23 điểm phần trăm sau abrupt drift. Trên real features, chênh lệch cũng xuất hiện nhưng độ mạnh của learner nền không đồng đều: Base FSOL/SST2 sau drift gần mức balanced accuracy 50%. Vì vậy không diễn giải “chưa đạt ngưỡng phục hồi” như bằng chứng WAT là nguyên nhân duy nhất của mọi thất bại.
 
-Trên w8a và sst2, chất lượng của Base trước drift còn hạn chế; vì vậy không chỉ dựa vào cờ chưa phục hồi để kết luận WAT kém thích nghi. Cần đọc balanced accuracy, chất lượng trước drift, độ dài luồng và mức lưu giữ nghiệm cũ cùng nhau.
+### 5.3. Đối chứng không drift và drift từ từ
 
-Các quan sát này giúp kiểm tra thiết kế và runner. Chúng chưa đủ cho một khẳng định chung rằng WAT thất bại trên dữ liệu thực hoặc Exponential weighting luôn kém Standard weighting.
+| Learner synthetic | Kịch bản | Base (%) | WAT Standard (%) | WAT Exponential (%) |
+|---|---|---:|---:|---:|
+| PAC | none | 97.06 ± 0.13 | 98.85 ± 0.33 | 98.89 ± 0.17 |
+| PAC | gradual | 94.70 ± 0.65 | 3.00 ± 2.07 | 1.55 ± 0.66 |
+| FSOL | none | 96.75 ± 0.23 | 98.84 ± 0.33 | 98.85 ± 0.19 |
+| FSOL | gradual | 94.24 ± 0.53 | 1.97 ± 0.40 | 1.62 ± 0.37 |
 
-### 5.3. Phần còn thiếu trước khi dùng làm kết quả chính thức
+Trên synthetic không drift, WAT đạt balanced accuracy cao hơn Base trong nửa sau luồng. Khi đổi quy luật, thứ tự đảo chiều mạnh. Đối chứng này giúp tách lợi ích ổn định trên phân phối cố định khỏi yêu cầu thích nghi khi phân phối thay đổi; chưa chứng minh WAT thất bại trong mọi loại drift hoặc mọi lựa chọn tham số.
 
-- Chốt cấu hình và cách chọn tham số bằng validation riêng, không dựa trên đoạn test sau drift.
-- Commit source V2 và lưu môi trường tái chạy.
-- Chạy đủ seeds 42–46, kiểm tra coverage và tổng hợp độ phân tán.
-- Ghi cùng public W&B project, tags lab2-empirical-demo và weakness-drift; gắn run URLs cho từng kết quả.
-- Bàn giao hình và kết luận ngắn khớp bằng chứng; nếu W1 không đủ mạnh thì không ép chọn lên poster.
+### 5.4. Phục hồi: giữ cả các lượt chưa đạt ngưỡng
 
-### 5.4. Kết luận hiện tại
+Ở synthetic/abrupt, Base, EMA và Moving Average đạt tiêu chí phục hồi ở **5/5 seeds** cho cả PAC và FSOL; mỗi biến thể WAT đạt **1/5**. Ở synthetic/gradual, ba đối chứng đạt **5/5**, hai WAT **0/5**. Thời gian quan sát sau transition là 3.000 mẫu với abrupt và 1.800 mẫu với gradual. Cửa sổ dài 100, ngưỡng BA 0,8, duy trì 100 cửa sổ liên tiếp; thông số này căn cứ protocol/runner, cần đối chiếu config trên W&B trước khi nộp.
 
-Survival là tín hiệu lựa chọn có ích nhưng được tích lũy từ quá khứ. Khi phân phối thay đổi, tín hiệu này có thể không còn đại diện cho chất lượng hiện tại. W1 kiểm tra hệ quả đó bằng chất lượng dự đoán và sự tồn tại của các nghiệm cũ trong reservoir. Smoke một seed đã cho dấu hiệu phù hợp trên Gaussian; kết luận chính thức vẫn chờ thí nghiệm đủ phạm vi và bằng chứng W&B.
+Không tính trung bình thời gian phục hồi chỉ trên seed thành công rồi bỏ các seed censored. Cờ `recovery_applicable=False` của no-drift có nghĩa không áp dụng, không có nghĩa đã phục hồi. Tỷ lệ phục hồi là tóm tắt mô tả của 5 seeds, không phải xác suất đã được ước lượng chính xác cho mọi luồng.
+
+### 5.5. Biểu đồ nhóm tự tạo và traceability
+
+- [Synthetic: không drift / abrupt / gradual](../../results/lab2/tv1-w1-review/w1-synthetic-control-drift.png), [SVG](../../results/lab2/tv1-w1-review/w1-synthetic-control-drift.svg).
+- [Real features: abrupt drift](../../results/lab2/tv1-w1-review/w1-real-abrupt.png), [SVG](../../results/lab2/tv1-w1-review/w1-real-abrupt.svg).
+
+Hai hình được vẽ lại từ CSV, font Be Vietnam Pro, palette chung `plot_lab2_style.py`, PNG 300 DPI và SVG. Thanh sai số là ±1 sample SD giữa 5 seeds. Các hình là tóm tắt toàn đoạn; không vẽ thành đường thời gian vì ZIP không chứa `drift_curves.csv` hoặc checkpoints online. Danh sách nguồn theo từng cấu hình nằm trong grouped CSV và evidence matrix; khi đặt hình lên poster phải đặt citation/link cạnh hình.
+
+### 5.6. Giới hạn và việc còn cần QA
+
+- **Quyền công khai:** URL và `completed_online` là metadata trong CSV, chưa được kiểm tra ẩn danh cho toàn bộ 90 runs trong lượt review này; không coi URL tồn tại là bảo đảm ai cũng xem được.
+- **Provenance:** environment online ghi commit `ed08094452ed354a34c39ddb91ccf8093830d007`, `git_dirty=true`. Đã đối chiếu toàn bộ source SHA-256 được environment liệt kê với ZIP và khớp. Commit một mình không xác định đầy đủ trạng thái chạy; cần giữ environment, source hash, dataset revisions và artifacts.
+- **Artifact thiếu trong ZIP:** không có config/checkpoints/metrics/stream-indices theo từng trial online. Runner khai báo upload chúng dưới artifact `drift-evidence-<run-id>`, nhưng chưa tải lại để xác minh. Chỉ từ summary không xác minh đầy đủ K, learning rate hoặc dựng lại old_fraction theo thời gian. Có ảnh old_fraction được lưu sẵn, nhưng không dùng ảnh để bịa số liệu bảng.
+- **Cơ chế và nhân quả:** khoảng cách chất lượng hỗ trợ giới hạn thích nghi của WAT trong stress test này. Để xác nhận “do nghiệm cũ”, cần đối chiếu checkpoints old_fraction trên W&B; để cô lập tác động cần thêm can thiệp như reset/decay/partial replacement. W1 hiện tại chưa chạy can thiệp đó.
+- **Tổng quát hóa:** nhãn bị đảo nhân tạo; w8a bị đổi cả tỷ lệ lớp. Không chứng minh drift tự nhiên hay mọi dạng distribution shift đều có cùng kết quả. Defaults stress test chưa được chứng minh tối ưu cho từng dataset.
+- **Lý thuyết:** kết quả ngoài i.i.d. xác định ranh giới áp dụng; không bác bỏ Theorems 1–4 trong giả định gốc, không chứng minh Exponential luôn kém Standard.
+
+### 5.7. Kết luận dùng cho poster
+
+Survival quá khứ không bảo đảm thích nghi với phân phối mới. Trong thí nghiệm đảo nhãn với 5 seeds, WAT đạt chất lượng tốt trên Gaussian không drift nhưng suy giảm mạnh sau đổi quy luật, trong khi các đối chứng gần đây học lại tốt hơn. Hướng phát triển là kết hợp survival với quên theo thời gian hoặc thay một phần reservoir khi phát hiện drift; hiệu quả của cải tiến này vẫn là đề xuất cần kiểm chứng.
 
 ## 6. Tài liệu tham khảo và nguồn dữ liệu nhóm
 
@@ -185,4 +221,6 @@ Survival là tín hiệu lựa chọn có ích nhưng được tích lũy từ q
 
 [2] Nhóm 8, [Protocol W1](tv1-w1-protocol.md), [runner drift](../../experiments/run_drift_analysis.py), [tests W1](../../tests/test_drift.py), [loader](../../src/data/loader.py) và [cấu hình nguồn dữ liệu](../../configs/data_sources.json). Đây là tài liệu và code nhóm tự xây dựng.
 
-[3] Nhóm 8, [kết quả drift-smoke-03](../../results/lab2/drift-smoke-03/): drift_summary.csv, drift_curves.csv, environment.json và config/checkpoints/metrics theo từng trial. Dữ liệu chạy thử local, chưa phải W&B evidence.
+[3] Nhóm 8, [kết quả W1 online](../../results/lab2/drift-online/drift_summary.csv), [environment](../../results/lab2/drift-online/environment.json), [run-index Lab 2](../../results/lab2/run-index.csv), [bảng tổng hợp](../../results/lab2/tv1-w1-review/grouped.csv) và [90 run URLs](../../results/lab2/tv1-w1-review/w1-run-links.csv). Nguồn số liệu do nhóm chạy, truy cập 03/12/2026 từ ZIP; quyền public cần QA riêng.
+
+[4] Nhóm 8, [run-index Lab 1](../../results/batch1/run-index.csv) và [summary Lab 1](../../results/batch1/summary.json), suite `noise`/`main`, w8a, seeds 42–46. URLs của cả 5 seeds được ghi ngay cạnh mỗi nhận định ở mục 1. Trích dẫn này không tuyên bố đã hoàn tất mọi dataset của full scope.

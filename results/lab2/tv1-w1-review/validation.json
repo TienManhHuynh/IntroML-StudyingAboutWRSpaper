@@ -1,0 +1,21 @@
+{
+  "rows": 450,
+  "paired_runs": 90,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "coverage": "3 datasets x 2 learners x 3 scenarios x 5 seeds; 5 methods/run",
+  "online_status": "copied from saved CSV, not independently queried",
+  "remote_access_verified": false,
+  "local_index_consistent": true,
+  "source_sha256": "dc892c1cd801de56db5b2d6a68e5b130854608036bd2c96aef5666b6e287b7da",
+  "uncertainty": "sample standard deviation across five seeds (ddof=1)",
+  "figures": [
+    "w1-synthetic-control-drift",
+    "w1-real-abrupt"
+  ]
+}

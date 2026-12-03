@@ -1,8 +1,8 @@
 # TV3 — Phê bình lý thuyết & Thí nghiệm W3: Class Imbalance, Non-i.i.d. Clustering và Tuning Policy
 
-**Người phụ trách:** Huỳnh Tiến Mạnh (TV3) — 24TNT1, Nhóm 8  
-**Paper:** S. Wu, F. Lu, E. Raff, and J. Holt, *Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling*, NeurIPS 2024 ([paper](../../papers/wrs-neurips2024.pdf)).  
-**Trạng thái bằng chứng:** Đã hoàn tất chạy **5 seeds (`42–46`) và đồng bộ 100% online lên W&B (`160` runs `completed_online`, tags `lab2-empirical-demo`, `weakness-imbalance`)** tại [imbalance-online](../../results/lab2/imbalance-online/) trên các nguồn Hugging Face đã ghim (`w8a`, `sst2`). Toàn bộ URLs được lập chỉ mục tại [run-index.csv](../../results/lab2/run-index.csv).
+**Người phụ trách:** Huỳnh Tiến Mạnh (TV3) — 24TNT1, Nhóm 8
+**Paper:** S. Wu, F. Lu, E. Raff, and J. Holt, *Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling*, NeurIPS 2024 ([paper](../../papers/wrs-neurips2024.pdf)).
+**Trạng thái bằng chứng:** Đã hoàn tất chạy **5 seeds (`42–46`) và CSV ghi nhận online lên W&B (`160` runs `completed_online`, tags `lab2-empirical-demo`, `weakness-imbalance`)** tại [imbalance-online](../../results/lab2/imbalance-online/) trên các nguồn Hugging Face đã ghim (`w8a`, `sst2`). Quyền xem public chưa được kiểm tra độc lập trong lượt review này; URLs được lập chỉ mục tại [run-index.csv](../../results/lab2/run-index.csv).
 
 ---
 
@@ -16,7 +16,7 @@ Algorithm 1 dùng độ dài chuỗi *passive* liên tiếp `s` (khi hinge loss 
   `E[s] = (1 - p) / p`
   (tức khoảng **19 bước** ở tỷ lệ `95:5` và **99 bước** ở tỷ lệ `99:1`).
 - Ngược lại, một nghiệm tập trung học ranh giới cho lớp thiểu số nhưng có margin mỏng trên lớp đa số rất dễ bị ngắt chuỗi *passive* bởi các mẫu đa số dày đặc, nên ít cơ hội tích lũy `s` cao.
-- Dưới `exp(s)`, chênh lệch ưu tiên tăng theo hàm mũ: các snapshot thiên về lớp đa số chiếm lĩnh reservoir, kéo **Accuracy tổng thể** lên cao gần `1 - p` trong khi **Minority Recall** và **Balanced Accuracy** sụt giảm.
+- Dưới `exp(s)`, chênh lệch ưu tiên tăng theo hàm mũ: các snapshot phù hợp lớp đa số có thể được ưu tiên mạnh hơn. Đây là cơ chế giả thuyết cần đo thêm, không phải hệ quả chắc chắn của mọi lựa chọn exp(s). Accuracy tổng thể, Minority Recall và Balanced Accuracy có thể đi theo các hướng khác nhau.
 - Kết hợp với **Voting-based Zeroing (VZ)**: thao tác đặt về `0` các tọa độ mà đa số tuyệt đối snapshot đều bằng `0` có thể xóa bỏ các đặc trưng hiếm chỉ xuất hiện ở lớp thiểu số, làm giảm thêm Minority Recall khi lớp thiểu số thưa (đặc biệt trên `sst2` và `FSOL`).
 
 ### 1.2. Vi phạm giả định i.i.d. trên luồng gom cụm theo lớp (`class_clustered`)
@@ -35,6 +35,16 @@ Appendix B.2 của bài báo chọn siêu tham số dựa trên **ROP trung bìn
 
 ---
 
+
+### Điều kiện và giới hạn bổ sung sau review 03/12
+
+- `E[s]=(1-p)/p` là mô hình hình học cho **nghiệm cố định**, dữ liệu i.i.d., mọi mẫu lớp đông đều có hinge loss=0 và mọi mẫu lớp hiếm đều làm loss dương. Khi learner thay đổi hoặc các margin không thỏa giả định, tham số hình học là xác suất loss dương thực tế, không tự bằng tỷ lệ lớp p. Đây là lập luận của nhóm, không phải Theorem mới của paper.
+- Bản thân mất cân bằng lớp vẫn có thể i.i.d. Giới hạn W3 trên poster là **survival và risk theo tần suất không bảo đảm recall lớp hiếm/balanced accuracy**, không phải khẳng định “mất cân bằng làm định lý i.i.d. sai”. Class-clustered là một thử nghiệm riêng phá independence/order.
+- Runner tạo 95:5/99:1 bằng lấy mẫu bớt, không lặp dữ liệu. Cả tỷ lệ lớp và số mẫu train thay đổi; chưa có đối chứng giữ cùng sample budget để cô lập hai tác động. Tập test giữ nguyên.
+- Kết quả VZ có recall giảm và sparsity tăng là quan sát. Chưa có feature attribution để kết luận chính xác VZ đã xóa đặc trưng của lớp thiểu số.
+- Test-guided tuning có nguy cơ thiên lệch đánh giá. Việc “top 2.5%” được diễn giải theo ceil/rank hoặc band là các policy nhóm thử. Không biến khoảng cách đo được ở hai dataset thành kết luận nhân quả/định lượng chung cho mọi paper.
+- Bảng trong file này lấy từ grouped CSV cũ của nhóm; bản tái tính SD từ raw ở [w3-grouped.csv](../../results/lab2/milestone3-review/w3-grouped.csv) và [tuning-grouped.csv](../../results/lab2/milestone3-review/tuning-grouped.csv) có đủ URLs 5 seeds. URLs và completed_online không thay thế QA ẩn danh.
+
 ## 2. Hướng phát triển tương lai #3 (Future Direction #3)
 
 Gắn trực tiếp với từng cơ chế gây lỗi của Weakness #3:
@@ -47,7 +57,7 @@ Gắn trực tiếp với từng cơ chế gây lỗi của Weakness #3:
 
 ## 3. Bằng chứng thực nghiệm 5 seeds (`w8a`, `sst2`, `seeds 42–46`, online W&B)
 
-Toàn bộ số liệu bên dưới khớp 100% với bản chạy online tại [imbalance_grouped.csv](../../results/lab2/imbalance-online/imbalance_grouped.csv) và [tuning_grouped.csv](../../results/lab2/imbalance-online/tuning_grouped.csv), dùng `K=64`, `gamma=0.9`, cấu hình `PAC`/`FSOL` đã tuning từ Lab 1 (`results/tuning/`). Các run W&B public đại diện (seed 42):
+Các bảng dưới trích từ kết quả CSV nhóm tại [imbalance_grouped.csv](../../results/lab2/imbalance-online/imbalance_grouped.csv) và [tuning_grouped.csv](../../results/lab2/imbalance-online/tuning_grouped.csv), dùng `K=64`, `gamma=0.9`, cấu hình `PAC`/`FSOL` đã tuning từ Lab 1 (`results/tuning/`). Các run W&B public đại diện (seed 42):
 
 - `w8a` `PAC`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/dbu2ok9e) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/nuslax19) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/8i1tyrbk) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/yhiyvm67) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/l50l4cms)
 - `w8a` `FSOL`: [imbalance_95_5](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/9nkuan4p) · [imbalance_99_1](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/k2477065) · [class_clustered](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/qloyk49z) · [val_only](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/ty8c3v7d) · [band_0.025](https://forge.coreweave.com/wandb/tienmanhhuynh2307-tr-ng-i-h-c-khoa-h-c-t-nhi-n-hqg-hcm/wrs-reproduction-group8/runs/s99mn2t9)
@@ -86,7 +96,7 @@ Toàn bộ số liệu bên dưới khớp 100% với bản chạy online tại 
 | `sst2` | `FSOL` | `imbalance_95_5` | `wat-standard-vz` | 61.35 ± 0.37 | 56.39 ± 0.31 | **13.84 ± 0.58** | 6.90 |
 
 **Nhận xét chính từ Suite 1:**
-- Trên `sst2` (tập kiểm thử cân bằng), khi chuyển sang luồng mất cân bằng `95:5`, `WAT-Standard` tụt **-10.71 điểm % Minority Recall** với PAC (`27.69% -> 16.98%`) và **-8.30 điểm %** với FSOL (`23.61% -> 15.31%`); bật **VZ** làm tụt thêm xuống `15.92%` (PAC) và `13.84%` (FSOL) trong khi độ thưa tăng lên `49.41%` và `64.00%` (xóa các đặc trưng thiểu số).
+- Trên `sst2` (tập kiểm thử cân bằng), khi chuyển sang luồng mất cân bằng `95:5`, `WAT-Standard` tụt **-10.71 điểm % Minority Recall** với PAC (`27.69% -> 16.98%`) và **-8.30 điểm %** với FSOL (`23.61% -> 15.31%`); bật **VZ** làm tụt thêm xuống `15.92%` (PAC) và `13.84%` (FSOL) trong khi độ thưa tăng lên `49.41%` và `64.00%` (chưa có phân tích theo từng feature để khẳng định các tọa độ bị xóa là đặc trưng riêng của lớp thiểu số).
 - Trên `w8a` `imbalance_95_5` và `99:1`, `WAT` đạt Raw Accuracy nhỉnh hơn hoặc ngang `Base`, nhưng **Balanced Accuracy và Minority Recall đều thấp hơn `Base`/`EMA`** (`FSOL` `99:1`: BalAcc `73.09% -> 70.25%`, MinRecall `46.68% -> 40.86%`).
 - Trên `w8a` `class_clustered`, `mean_reservoir_survival` của `WAT-Standard` tăng từ `12.40` (`natural_iid`) lên `30.73` (PAC) và từ `26.37` lên `120.88` (FSOL); dự đoán nghiêng về lớp đa số tới `99.65%–99.71%` số mẫu test, kéo Minority Recall từ `~98.5%` (`Base`/`EMA` sau khối cuối) xuống chỉ còn **`7.64%–9.92%`**.
 
@@ -107,8 +117,8 @@ Toàn bộ số liệu bên dưới khớp 100% với bản chạy online tại 
 | `w8a` | `FSOL` | `appendix_b2_band_0.025` | **95.87** | 98.10 | **+2.23 ± 0.67** | **-3.24 ± 2.85** | **-9.07 ± 6.55** |
 
 **Nhận xét chính từ Suite 2:**
-- Trên `sst2`, luật biên `top_acc - 0.025` của Appendix B.2 chọn cấu hình `Base` có accuracy thấp hơn khoảng `1.8–2.2` điểm % so với `validation_only`, qua đó **thổi phồng mức cải thiện `Δ(WAT - Base)` từ `+0.91..+1.14 pp` lên `+2.62..+2.82 pp`** (gấp ~2.5–3 lần).
-- Trên `w8a`, chính sách `appendix_b2_band_0.025` với `FSOL` tạo ảo giác WAT cải thiện mạnh (`+2.23 pp` Raw Accuracy), nhưng thực chất **làm Balanced Accuracy giảm `-3.24 pp` và Minority Recall giảm `-9.07 pp`**.
+- Trên `sst2`, luật biên `top_acc - 0.025` của Appendix B.2 chọn cấu hình `Base` có accuracy thấp hơn khoảng `1.8–2.2` điểm % so với `validation_only`, qua đó **làm khoảng cách đo được lớn hơn trong thử nghiệm này `Δ(WAT - Base)` từ `+0.91..+1.14 pp` lên `+2.62..+2.82 pp`** (gấp ~2.5–3 lần).
+- Trên `w8a`, chính sách `appendix_b2_band_0.025` với `FSOL` cho mức tăng raw accuracy lớn hơn trong phép so sánh này (`+2.23 pp` Raw Accuracy), nhưng thực chất **làm Balanced Accuracy giảm `-3.24 pp` và Minority Recall giảm `-9.07 pp`**.
 
 ### 3.3. Biểu đồ & Tái tạo
 
@@ -126,5 +136,5 @@ Lệnh tái tạo online W&B đã dùng:
 
 ## 4. Tham chiếu
 
-[1] S. Wu, F. Lu, E. Raff, and J. Holt, "Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling," *Advances in Neural Information Processing Systems*, 2024.  
+[1] S. Wu, F. Lu, E. Raff, and J. Holt, "Stabilizing Linear Passive-Aggressive Online Learning with Weighted Reservoir Sampling," *Advances in Neural Information Processing Systems*, 2024.
 [2] Nhóm 8, [experiments/run_imbalance_analysis.py](../../experiments/run_imbalance_analysis.py), [tests/test_imbalance.py](../../tests/test_imbalance.py), [imbalance_grouped.csv](../../results/lab2/imbalance-online/imbalance_grouped.csv), [tuning_grouped.csv](../../results/lab2/imbalance-online/tuning_grouped.csv).

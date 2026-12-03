@@ -1,0 +1,21 @@
+{
+  "w2_rows": 550,
+  "w2_unique_runs": 550,
+  "w2_reportable_false": 550,
+  "w3_imbalance_rows": 400,
+  "w3_imbalance_runs": 80,
+  "w3_tuning_rows": 80,
+  "w3_tuning_runs": 80,
+  "public_access_verified": false,
+  "source_sha256": {
+    "results/lab2/scaling-online/scaling_summary.csv": "00a4059038d769b95f3fb85f19443c4beafccbe1cdc69815f9fbe3cc0caaf5f4",
+    "results/lab2/imbalance-online/imbalance_summary.csv": "ee54bb7ffa81eec560b333be510de3abc11ad2ce46bc7db27adc6c53d92dc23a",
+    "results/lab2/imbalance-online/tuning_comparison.csv": "294072edf8cc2cd3902e836d90aa98abaf8b549f491c1512802cd9ab3086330e"
+  },
+  "notes": [
+    "Online status is supplied metadata, not an anonymous access check",
+    "reportable=False preserved, not silently promoted",
+    "timing contains tracemalloc overhead",
+    "resampling changes training sample counts across W3 scenarios"
+  ]
+}

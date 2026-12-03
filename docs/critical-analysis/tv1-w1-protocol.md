@@ -4,8 +4,10 @@
 Runner hỗ trợ synthetic Gaussian, w8a và sst2 qua loader nhóm, không sửa thuật toán
 nền hoặc tracking.py. Đây là THÍ NGHIỆM NHÓM TỰ THIẾT KẾ, không phải reproduction
 một bảng của paper và không phải drift tự nhiên có sẵn của w8a/sst2.
-Chưa hoàn tất tv1-theory.md, tuning, 5 seeds online, kiểm tra quyền public W&B,
-và ghép poster. Smoke chỉ kiểm tra kỹ thuật.
+Cập nhật 03/12/2026: summary online đã đủ 90 paired runs / 450 dòng, seeds 42–46,
+và khớp run-index. Theory đã cập nhật từ summary; xem tv1-theory.md mục 5.
+Kiểm tra quyền public W&B, artifacts online, tuning và ghép poster vẫn cần QA.
+Smoke chỉ kiểm tra kỹ thuật; không dùng thay kết quả online.
 
 ## Giả thuyết
 Nghiệm có survival cao trước drift có thể mất tính phù hợp sau drift. Reservoir
@@ -64,7 +66,7 @@ Mỗi phương pháp có learner riêng; WAT không feedback vector ensemble và
 - Mỗi dataset có 3 cặp hình PNG 300 DPI và SVG: rolling_accuracy,
   rolling_balanced_accuracy, old_fraction. Seed mean +/-1 SD, không phải CI.
   Thiếu lớp tạo gap; số seed có giá trị có thể giảm theo window, xem CSV gốc.
-  Smoke 1 seed không có uncertainty band. Style chưa dùng template chung TV3.
+  Smoke 1 seed không có uncertainty band. Hai hình tổng hợp mới dùng style chung TV3; ảnh đường cong gốc giữ nguyên.
 
 ## Chạy PowerShell trong repo
 Giải nén v2 ghi đè đúng runner, tests và file protocol này. Không xóa output v1.
@@ -86,11 +88,13 @@ Không chọn tham số theo test sau drift. Full có 5 seeds 42–46, 90 paired
 
 Runner đọc .env để hỗ trợ W&B config, không log secrets. Cần đúng entity và public
 project wrs-reproduction-group8. Tags lab2-empirical-demo, weakness-drift, dataset.
-Runner không tự sửa quyền project, không fallback offline. Online chưa xác minh
-trong phiên phát triển vì không có tài khoản nhóm. Lỗi giữa suite dừng chạy;
+Runner không tự sửa quyền project, không fallback offline. Trạng thái completed_online đã có trong CSV nhóm; quyền truy cập public và
+artifacts cần kiểm tra riêng trước khi nộp. Lỗi giữa suite dừng chạy;
 CSV có thể chỉ chứa trials đã xong, không được coi là đủ coverage.
 
-## Bàn giao còn lại
-tv1-theory.md (strengths có nguồn, assumptions, Thm 1–4, W1, hướng phát triển);
-kết quả 5 seeds public, 1–2 hình chọn lọc và text 60–80 từ; bảng mapping run URLs.
-Các kết quả lý thuyết hay số liệu chưa có bằng chứng phải để trạng thái chưa chốt.
+## Bàn giao
+Theory: tv1-theory.md; nội dung poster và câu hỏi bảo vệ: tv1-poster-handoff.md.
+Bảng/hình: results/lab2/tv1-w1-review/; tái tạo bằng
+`python scripts/summarize_tv1_w1.py` (không train, không upload W&B).
+Đã có mean ± SD, 90 URL và kiểm tra coverage nội bộ; còn QA public/artifacts,
+poster cuối và xác nhận của nhóm. Không đánh dấu hoàn tất chỉ từ status CSV.

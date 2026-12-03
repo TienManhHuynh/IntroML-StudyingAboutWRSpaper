@@ -1,5 +1,8 @@
 # TV2 Lab 2 — Complexity, W2 và Poster
 
+**Cập nhật 03/12/2026:** đã có 550 records online đủ grid, tài liệu W2 và biểu đồ đã tổng hợp; xem [W2 cập nhật](../critical-analysis/tv2-complexity.md) và [QA milestone](../reviews/milestone3-qa.md). Poster mới dùng W1 + W3 để Mạnh review. Những snapshot 28–29/11 bên dưới là lịch sử, không mô tả tiến độ hiện tại. Cờ reportable=False trong source W2, public access, PowerPoint font và nộp Moodle vẫn cần đóng gate.
+
+
 Cập nhật ngày 28/11/2026. TV2 là Tùng, phụ trách phê bình formulation/complexity,
 thí nghiệm W2 và chủ trì poster. Đây là kế hoạch tiếp nối Lab 1, không phải yêu
 cầu chạy lại toàn bộ reproduction 16 datasets.
