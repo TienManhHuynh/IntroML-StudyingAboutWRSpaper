@@ -97,6 +97,12 @@ Các lượt smoke giữ riêng. Kết quả 550 records online đã có trong C
 
 **Điểm QA chưa đóng:** cả 550 records vẫn có `reportable=False`. Không tự sửa cờ thành True, không coi online đồng nghĩa đã duyệt đủ config/artifact/public access. Kết quả dưới dùng để review số đo đã lưu; trước nộp cần giải thích/đóng gate này và giữ nguyên raw evidence.
 
+### Nguồn gốc reportable=False — đối chiếu code ngày 04/12
+
+Trong [run_scaling_analysis.py](../../experiments/run_scaling_analysis.py), hàm run_suite() gán reportable=False cho mọi row ngay sau benchmark(), đồng thời chỉ status phụ thuộc smoke/full. Nhánh wandb-mode online bổ sung URL và kết thúc run nhưng không đổi cờ reportable. Đây là nguyên nhân kỹ thuật cụ thể khiến cả 550 full records còn False; không phải bằng chứng chúng là smoke, thất bại, hoặc bị một bộ kiểm định tự động loại.
+
+Giữ nguyên CSV lịch sử. Muốn dùng kết quả phải duyệt dữ liệu, config, môi trường, tính hữu hạn, grid năm seeds, ý nghĩa metric và public access riêng rồi ghi nhận kết luận review. Không đổi False thành True chỉ để làm đẹp trạng thái, cũng không yêu cầu chạy lại toàn bộ chỉ vì cờ này. Kiểm tra source đã giải thích được cờ, nhưng chưa đóng thay các bước QA còn lại. Lượt cập nhật này chỉ sửa tài liệu, không sửa runner.
+
 ### Bảng chọn lọc (mean ± sample SD, 5 seeds)
 
 Synthetic D=16384, K=256, 1024 train samples, query batch=16, float64, Standard/Simple/no VZ. Thời gian tính bằng giây cho cả run, không phải latency một query.

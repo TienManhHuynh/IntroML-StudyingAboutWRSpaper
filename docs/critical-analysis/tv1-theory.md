@@ -92,6 +92,14 @@ Những nhận xét trên xác định các điều kiện và bước lập lu�
 
 Tương tự, không tự mở rộng cận cho mọi lựa chọn Exponential weighting, averaging hoặc voting-based zeroing (VZ) nếu chưa đối chiếu đối tượng trong chứng minh. Đặc biệt, VZ làm thay đổi vector sau averaging; bất đẳng thức cho vector trung bình không tự áp dụng nguyên vẹn cho vector sau zeroing.
 
+### 2.7. Ghi nhớ khi trình bày — rà lại 04/12
+
+Ví dụ y=+1, score=0,3 cho dự đoán đúng dấu nhưng hinge loss=0,7. Với runner PAC/FSOL, bước đó kết thúc chuỗi passive. Vì vậy phải nói rõ đang dùng survival theo hinge loss hay survival 0–1 của validity analysis.
+
+Riêng Theorem 4, điều kiện bổ sung có thể viết bằng văn bản: M_WRS / sum_t pi_t <= M_T / T. M_T là loss tích lũy Base, M_WRS là loss tích lũy có trọng số theo proof. Điều kiện này không phải hệ quả tự động của việc có survival dài, vì survival không đo độ lớn các loss dương. Ký hiệu C_loss cho cận trên của loss cần phân biệt với C_err của PA-II. Xem [luồng giải thích](../poster-workshop.md), mục 3.
+
+Phân tích W1 không kết luận định lý sai. Ở synthetic/PAC/abrupt, số 93,59% và 7,36% lần lượt là BA Base và WAT Standard cùng trong đoạn sau drift. Nếu so WAT giữa hai kịch bản thì dùng 98,85% ở nửa sau no-drift với 7,36% sau abrupt drift. Không đổi hai phép so sánh này cho nhau.
+
 ## 3. W1 — Reservoir giữ nghiệm cũ khi có concept drift
 
 ### 3.1. Vấn đề cần kiểm chứng

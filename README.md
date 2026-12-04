@@ -1,4 +1,4 @@
-> **Phạm vi cập nhật:** Chỉ đưa tài liệu và bằng chứng tổng hợp lên repo. Poster W1+W3 và PDF mới được giữ riêng để review, chưa cập nhật lên GitHub. Các kiểm tra poster được nhắc dưới đây áp dụng cho bản giữ riêng; poster trong repo vẫn là bản nháp cũ.
+> **Phạm vi 04/12:** Bản cập nhật này chỉ sửa tài liệu và tổng hợp bằng chứng. Để nguyên poster. Các bản AI/phác thảo giữ riêng chỉ để tham khảo, không phải poster chính thức hoặc phần Nguyên đã nhận làm thay cả nhóm. W1 + W3 là đề xuất chờ nhóm chốt.
 
 # Weighted Reservoir Sampling / WAT
 
@@ -6,7 +6,7 @@ Repo đồ án Nhập môn Học máy của **24TNT1 - Nhóm 8**, nghiên cứu 
 
 
 
-**Bản tổng hợp 03/12/2026 để Mạnh review:** poster chọn W1 + W3; W2 nằm README. Đã mở 37/40 run links trên poster không đăng nhập, còn 3 link và QA README/font PowerPoint. Các mô tả public trước đó là trạng thái nhóm báo cáo, không thay cho kiểm tra từng URL. Xem [QA milestone](docs/reviews/milestone3-qa.md).
+**Cập nhật tài liệu 04/12/2026:** Phần tổng hợp đã lên main tại a8caf80. W1 + W3 là đề xuất nội dung, W2 có đủ bằng chứng ở README. Poster do nhóm cùng làm và review, hiện để nguyên. Đã rà lại luồng giải thích, điều kiện định lý và ROP; đã xác định runner W2 gán reportable=False cố định cho cả smoke và full. Lịch sử QA 03/12 ghi 37/40 link của bản tham khảo được mở khi chưa đăng nhập, chưa phải QA tất cả link trên README. Xem [phân công còn lại](docs/milestone3-remaining-tasks.md), [review học thuật](docs/reviews/academic-review-2026-12-04.md) và [QA milestone](docs/reviews/milestone3-qa.md).
 
 ## Cấu trúc repo
 
@@ -40,7 +40,7 @@ IntroML-StudyingAboutWRSpaper/
 │   ├── wat/                          TV2: reservoir / WAT
 │   ├── data/                         TV3: downloader và preprocessing
 │   └── evaluation/                   TV3: metrics và thống kê
-├── experiments/                      TV3: runners cần triển khai
+├── experiments/                      TV3: runners Lab 1 / Lab 2
 ├── scripts/
 ├── tests/
 ├── results/
@@ -58,7 +58,7 @@ IntroML-StudyingAboutWRSpaper/
 - [Phương pháp và WAT (TV2)](src/wat/README.md) · [Tài liệu TV2](docs/TV2/tv2-method.md) · [Slide TV2](slides/tv2.pptx)
 - [Chạy code TV3 và thiết lập W&B](docs/tv3-running.md) · [Tiến độ TV3](docs/tv3-progress.md) · [Slide TV3 hoàn chỉnh](slides/tv3_experiments.pptx)
 - [Kế hoạch 16 bộ & phạm vi](docs/full-scope.md) · [Protocol thực nghiệm](docs/experiment-protocol.md) · [W&B và bằng chứng](docs/tracking.md)
-- [Phê bình lý thuyết & W1 (TV1)](docs/critical-analysis/tv1-theory.md) · [Phê bình formulation/W2 (TV2)](docs/critical-analysis/tv2-complexity.md) · [Phê bình imbalance/W3 (TV3)](docs/critical-analysis/tv3-imbalance.md) · [Poster A2 review](poster/README.md)
+- [Phê bình lý thuyết & W1 (TV1)](docs/critical-analysis/tv1-theory.md) · [Phê bình formulation/W2 (TV2)](docs/critical-analysis/tv2-complexity.md) · [Phê bình imbalance/W3 (TV3)](docs/critical-analysis/tv3-imbalance.md) · [Poster trong repo — bản nháp cũ](poster/README.md)
 - [Hướng dẫn đóng góp](CONTRIBUTING.md) · [Review TV1 / TV2](docs/reviews/tv1-tv2-2026-11-14.md)
 
 Nguồn bài: [NeurIPS proceedings](https://proceedings.neurips.cc/paper_files/paper/2024/hash/38d88c3296eafb09d3971d091a19cf6b-Abstract-Conference.html) · [Repo tác giả](https://github.com/FutureComputing4AI/Weighted-Reservoir-Sampling-Augmented-Training).
@@ -154,11 +154,11 @@ Input: features dense/sparse, nhãn -1/+1 và config/seed. Loader kiểm tra sha
 
 ### Trục bổ sung ngoài poster — W2: tài nguyên và chế độ suy luận
 
-Poster đang chọn **W1 (drift) + W3 (lớp hiếm)** cho bản Mạnh review. W2 được trình bày ở đây để giữ đầy đủ trục còn lại; W2 vẫn mang mã W2, “trục thứ ba” chỉ là vị trí ngoài poster.
+Nhóm đang cân nhắc đề xuất **W1 (drift) + W3 (lớp hiếm)**; chưa xác nhận lựa chọn cuối hoặc giao Nguyên hoàn thiện poster một mình. W2 được trình bày ở đây để giữ đầy đủ trục còn lại; W2 vẫn mang mã W2, “trục thứ ba” chỉ là vị trí ngoài poster.
 
 **Lập luận:** giữ dense reservoir có bộ nhớ O(KD), dù giới hạn theo chiều dài stream T. Aggregate lại P lần gây chi phí O(PKD) ở implementation hiện tại. Chi phí này có thể giảm bằng running-sum nên không phải cận bắt buộc của mọi WAT. Running-sum vẫn lưu resident O(KD), thêm O(D) state và công việc ở insert/replace.
 
-**Nguồn đo:** 550 records `completed_online`, 110 nhóm đủ seeds 42–46. Cả 550 vẫn có `reportable=False`; review này giữ nguyên cờ, chưa xác nhận public ẩn danh/artifact và chưa gọi đây là evidence đã QA đầy đủ. Timing có bật tracemalloc, RSS lấy mẫu 5ms, không gọi traced allocations là RAM tiến trình.
+**Nguồn đo:** 550 records `completed_online`, 110 nhóm đủ seeds 42–46. Cả 550 vẫn có `reportable=False`. Đã kiểm tra code: runner gán False cố định cho cả smoke và full, nên cờ này không phải kết quả một phép kiểm định chất lượng. Review giữ nguyên raw; public access/config và dữ liệu nguồn vẫn cần duyệt độc lập. Xem giải thích trong [W2](docs/critical-analysis/tv2-complexity.md). Timing có bật tracemalloc, RSS lấy mẫu 5ms, không gọi traced allocations là RAM tiến trình.
 
 Synthetic D=16384, K=256, 1024 train samples, query batch 16, predict_every=1: resident của cả WAT và Incremental-Sum là **32 MiB**, Incremental thêm **0,25 MiB** state sum/zero counts. Aggregate time: **10,344 ± 0,078 s** so với **0,039 ± 0,004 s**; wall time cả run: **10,888 ± 0,089 s** so với **0,648 ± 0,074 s** (mean ± sample SD, 5 seeds). Đây là hiệu năng của workload đã đo, không phải speedup đảm bảo chung.
 
@@ -176,7 +176,7 @@ Synthetic D=16384, K=256, 1024 train samples, query batch 16, predict_every=1: r
 - [Theory/W1 cập nhật](docs/critical-analysis/tv1-theory.md), [nội dung TV1 bàn giao](docs/critical-analysis/tv1-poster-handoff.md).
 - [W3: lập luận, kết quả và các điều kiện review](docs/critical-analysis/tv3-imbalance.md), [bảng W3 tái tính](results/lab2/milestone3-review/w3-grouped.csv), [biểu đồ recall](results/lab2/milestone3-review/w3-minority-recall.png).
 - [Bảng bằng chứng chung](results/lab2/milestone3-review/evidence-matrix.csv): claim → lý thuyết → thí nghiệm → metric/số liệu → 5 URLs → hướng phát triển → giới hạn.
-- [Poster A2 và bản proof PDF](poster/README.md), [kịch bản workshop và câu hỏi chéo vai](docs/poster-workshop.md).
+- [Phân công phần còn lại](docs/milestone3-remaining-tasks.md), [luồng giải thích và câu hỏi chéo vai](docs/poster-workshop.md), [review học thuật](docs/reviews/academic-review-2026-12-04.md). Poster hiện để nguyên, không coi phác thảo AI là bản nhóm đã chốt.
 - [QA và các gate còn mở](docs/reviews/milestone3-qa.md). Có đủ run trong CSV chưa đồng nghĩa đã xong review và nộp Moodle.
 
 ### Tái tạo các bảng/hình tổng hợp (không train)

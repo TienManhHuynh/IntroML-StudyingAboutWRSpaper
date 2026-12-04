@@ -1,10 +1,10 @@
-> **Phạm vi cập nhật:** Chỉ đưa tài liệu và bằng chứng tổng hợp lên repo. Poster W1+W3 và PDF mới được giữ riêng để review, chưa cập nhật lên GitHub. Các kiểm tra poster được nhắc dưới đây áp dụng cho bản giữ riêng; poster trong repo vẫn là bản nháp cũ.
+> **Phạm vi 04/12:** Bản cập nhật này chỉ sửa tài liệu và tổng hợp bằng chứng. Để nguyên poster. Các bản AI/phác thảo giữ riêng chỉ để tham khảo, không phải poster chính thức hoặc phần Nguyên đã nhận làm thay cả nhóm. W1 + W3 là đề xuất chờ nhóm chốt.
 
 # TV1 — Nội dung ghép poster và chuẩn bị vấn đáp
 
-**Người phụ trách:** Hà Huy Nguyên. **Cập nhật:** 03/12/2026.
+**Người phụ trách:** Hà Huy Nguyên. **Cập nhật:** 04/12/2026.
 
-Đây là nội dung bàn giao của TV1, chưa phải poster đã nộp. Số liệu lấy từ ZIP nhóm cung cấp; không chạy lại thí nghiệm. Các khối chữ dưới đây ngắn hơn 80 từ/khối (đếm theo khoảng trắng, không tính dòng nguồn). Có thể rút gọn thêm khi ghép A2.
+Đây là nội dung bàn giao của TV1 để cả nhóm cùng dùng, không phải cam kết Nguyên làm toàn bộ poster. Nội dung đã đối chiếu với main a8caf80 và paper; không chạy lại thí nghiệm. Các khối chữ dưới đây ngắn hơn 80 từ/khối (đếm theo khoảng trắng, không tính dòng nguồn). Có thể rút gọn thêm khi ghép A2.
 
 ## 1. Ba khối strengths
 
@@ -98,4 +98,6 @@ Nhóm chưa kết luận mọi dạng drift đều làm WAT thất bại. Đây 
 
 ## 7. Trạng thái bàn giao
 
-Đã cập nhật theory, protocol; tổng hợp đủ grid W1; tạo 2 hình và bảng evidence; có chữ ngắn và luồng nói W1. Gói tích hợp sau đó đã cập nhật poster, README và TV2/TV3; trạng thái thật nằm ở [QA chung](../reviews/milestone3-qa.md). Việc còn chờ gồm 3 link W3, QA README/artifacts, font PowerPoint, tích hợp Git, Moodle và luyện thật. Nguồn trong ZIP có thể chậm hơn main mới nhất; cần so diff trước khi chép đè.
+Phần theory, protocol, hai hình W1, bảng bằng chứng và nội dung ngắn đã có trên main a8caf80. Đã rà lại luồng giải thích và các điều kiện Theorems 1–4 trong [poster-workshop.md](../poster-workshop.md). Nguyên chỉ bàn giao phần nội dung Theory/W1 và phối hợp duyệt học thuật; poster do nhóm cùng phân chia và hoàn thiện. Bản AI/phác thảo giữ riêng chỉ là tham khảo.
+
+W1 + W3 vẫn là đề xuất. Chưa ký duyệt học thuật poster chưa được nhóm chốt, chưa xác nhận buổi nói thử, QA W&B toàn bộ hay Moodle. Xem [phân công còn lại](../milestone3-remaining-tasks.md) và [review học thuật](../reviews/academic-review-2026-12-04.md). Lịch sử kiểm tra bản tham khảo được tách riêng trong [QA chung](../reviews/milestone3-qa.md), không áp sang poster đang có trên main.

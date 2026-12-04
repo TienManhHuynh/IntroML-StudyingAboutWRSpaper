@@ -1,4 +1,4 @@
-> **Phạm vi cập nhật:** Chỉ đưa tài liệu và bằng chứng tổng hợp lên repo. Poster W1+W3 và PDF mới được giữ riêng để review, chưa cập nhật lên GitHub. Các kiểm tra poster được nhắc dưới đây áp dụng cho bản giữ riêng; poster trong repo vẫn là bản nháp cũ.
+> **Phạm vi 04/12:** Bản cập nhật này chỉ sửa tài liệu và tổng hợp bằng chứng. Để nguyên poster. Các bản AI/phác thảo giữ riêng chỉ để tham khảo, không phải poster chính thức hoặc phần Nguyên đã nhận làm thay cả nhóm. W1 + W3 là đề xuất chờ nhóm chốt.
 
 # Yêu cầu và checklist
 
@@ -33,20 +33,23 @@ Yêu cầu môn lấy từ [project_description.txt](requirements/project_descri
 - [x] Hoàn tất code/thực nghiệm/slide TV3 Đợt 1 (18/11/2026).
 - [x] Label noise bổ sung (200 runs trên 4 bộ) đi kèm bảng chính, không dùng để che giấu 8 bộ `planned`.
 
-## Milestone 3 / Lab 2: Critical Analysis & Empirical Demonstration (Cập nhật 01/12/2026)
+## Milestone 3 / Lab 2: Critical Analysis & Empirical Demonstration (Cập nhật tài liệu 04/12/2026)
 
 - [x] **Hạ tầng chung TV3:** `src/evaluation/tracking.py` hỗ trợ `tags` Lab 2 và `artifact_files`; `src/evaluation/metrics.py` bổ sung `class_recall`, `balanced_accuracy`, `minority_recall`; tạo `scripts/plot_lab2_style.py` đồng bộ font/bảng màu Poster V3; tạo `scripts/build_lab2_run_index.py` & `results/lab2/run-index.csv`.
-- [x] **Phê bình lý thuyết (nhóm):** Đã có `docs/critical-analysis/tv1-theory.md` (TV1), `docs/critical-analysis/tv2-complexity.md` (TV2) và `docs/critical-analysis/tv3-imbalance.md` (TV3) — đáp ứng tối thiểu 3 strengths, 3 weaknesses lý thuyết, 3 future directions gắn với từng limitation.
+- [x] **Phê bình lý thuyết (nhóm):** Đã có `docs/critical-analysis/tv1-theory.md` (TV1), `docs/critical-analysis/tv2-complexity.md` (TV2) và `docs/critical-analysis/tv3-imbalance.md` (TV3) — đã có nội dung ba strengths và ba trục phân tích. W1/W3 phục vụ hai hạn chế lý thuyết đề xuất; W2 tách giới hạn tài nguyên với chi phí implementation. Cần nhóm review, không tự coi đủ ba hạn chế lý thuyết chỉ vì có ba file.
 - [x] **Code & Unit Tests Lab 2:** `tests/test_drift.py` (TV1), `tests/test_scaling.py` (TV2), `tests/test_imbalance.py` (TV3) toàn bộ pass offline.
 - [x] **Thí nghiệm W3 (5 seeds online):** Đã chạy đủ seeds `42–46` trên `w8a` & `sst2` (`pac`, `fsol`) tại `results/lab2/imbalance-online/` (`400` dòng imbalance + `80` dòng tuning_control, `completed_online`) kèm biểu đồ SVG/PNG 300 DPI.
 - [x] **QA rà soát code W1/W2 (TV3):** Đã kiểm tra `experiments/run_drift_analysis.py` và `experiments/run_scaling_analysis.py`: đều cố định seeds `42–46`, ghim project `wrs-reproduction-group8`, đúng tags Lab 2 (`lab2-empirical-demo` + `weakness-drift`/`weakness-scaling`) và không fallback offline ngầm khi chạy full online. *(Ghi nhận: biểu đồ riêng của W1/W2 hiện chưa gọi `scripts/plot_lab2_style.py`)*.
 - [x] **Sync W&B Online (W1, W2, W3 — Cập nhật 03/12/2026):** Đã chạy online đủ **800 / 800 runs** (`90` W1 `drift-online` + `550` W2 `scaling-online` + `160` W3 `imbalance-online`) lên public W&B project `wrs-reproduction-group8`; chạy xong `scripts/summarize_scaling.py` (`scaling-online-plots/`) và cập nhật `results/lab2/run-index.csv` (**1.480** dòng `completed_online`, đủ URLs).
-- [x] **Bản tổng hợp để review 03/12:** theory W1, W2/W3, README, evidence matrix, hình đồng bộ, poster W1+W3, proof PDF A2 và script workshop đã tạo; xem [QA](reviews/milestone3-qa.md).
-- [x] **Kiểm tra tự động bản review:** 74 tests và 4 subtests đạt; package/layout/native charts/tables đạt; PDF 1 trang A2, fonts embedded. Không coi tests là xác nhận mọi kết quả thực nghiệm.
+- [x] **Bản tổng hợp:** theory W1/W2/W3, README, evidence matrix, hình đồng bộ và lời giải thích đã có trên main a8caf80. Các bản AI/phác thảo riêng không tính là poster nhóm đã chốt; hiện để nguyên poster. Xem [việc còn lại](milestone3-remaining-tasks.md).
+- [x] **Kiểm tra tự động gói tổng hợp 03/12:** 74 tests và 4 subtests đạt theo ghi nhận review. Các kiểm tra PPTX/PDF riêng là lịch sử của bản tham khảo, không phải nghiệm thu poster trong repo hoặc bản cuối. Xem [QA](reviews/milestone3-qa.md).
 - [x] **W&B một phần:** đã mở và đọc Summary 37/40 run URLs trên poster khi chưa đăng nhập; có [bảng từng link](../results/lab2/milestone3-review/poster-link-qa.csv).
-- [ ] **Nhóm xác nhận lựa chọn cuối:** Mạnh review W1+W3, độ chặt lý thuyết, số liệu và hướng phát triển.
-- [ ] **QA W&B hoàn tất:** kiểm tra 3 link W3 còn lại, toàn bộ link trực tiếp trong README, config/artifacts và cờ reportable=False W2.
+- [x] **Rà tài liệu 04/12:** chỉnh ROP, điều kiện Theorems 1–4, phép so sánh W1/W3, phân công và nguồn gốc cờ W2; xem [review học thuật](reviews/academic-review-2026-12-04.md).
+- [ ] **Nhóm xác nhận lựa chọn cuối:** cả ba review W1+W3, số liệu, lập luận và hướng phát triển.
+- [ ] **Chia phần poster:** thống nhất nội dung theo chuyên môn và người ghép, không mặc định Nguyên phải hoàn thiện toàn bộ từ phác thảo AI.
+- [ ] **QA W&B hoàn tất:** kiểm tra 3 link W3 còn lại, toàn bộ link trực tiếp trong README, config/artifacts; W2 đã giải thích nguồn gốc cờ False từ code nhưng chưa duyệt toàn bộ kết quả. Danh sách [31 link trực tiếp README](../results/lab2/milestone3-review/readme-link-qa.csv) đã đối chiếu run-index, không phải xác nhận truy cập ẩn danh.
 - [ ] **PowerPoint thực tế:** kiểm tra font/sơ đồ/chart/notes/links trên máy nộp. PPTX chưa nhúng font; PDF proof đã nhúng.
-- [ ] **Tích hợp main và CI:** chép/merge gói sau khi so diff, chạy checks tại máy người dùng, commit/push và xem CI.
+- [x] **Tích hợp gói tổng hợp trước:** đã thấy commit a8caf80 trên origin/main; poster không nằm trong commit đó.
+- [ ] **Cập nhật tài liệu lần này và CI:** so diff, kiểm tra tại máy người dùng, commit/push phần tài liệu và xác nhận CI xanh.
 - [ ] **Nộp Moodle:** upload đúng một poster PPTX, kèm repo theo yêu cầu; tải lại và mở xác nhận.
 - [ ] **Luyện workshop:** tập luồng khoảng 5 phút và hỏi chéo vai theo [script chung](poster-workshop.md), theo dõi hướng dẫn in/treo A2.

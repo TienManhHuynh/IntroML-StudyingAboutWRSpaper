@@ -12,26 +12,26 @@
 
 Algorithm 1 dùng độ dài chuỗi *passive* liên tiếp `s` (khi hinge loss bằng `0`) làm trọng số lấy mẫu cho reservoir (`s` trong Standard weighting và `exp(s)` trong Exponential weighting). Trên luồng mất cân bằng lớp với tỷ lệ lớp thiểu số `p << 0.5` (ví dụ `p = 0.05` hoặc `p = 0.01`, và `w8a` tự nhiên khoảng `~3%`):
 
-- Một vector trọng số thiên lệch mạnh về lớp đa số (dự đoán lớp đa số với margin lớn `>= 1`) có xác suất gặp lỗi hinge loss dương ở mỗi bước i.i.d. xấp xỉ `p`. Khi bỏ qua biến động cập nhật, kỳ vọng độ dài chuỗi *passive* của nó là:
+- Trong mô hình minh họa, giữ cố định một vector trọng số, giả sử mọi mẫu lớp đa số đều thỏa margin và mọi mẫu lớp thiểu số đều có hinge loss dương. Nếu các mẫu độc lập từ cùng phân phối và xác suất lớp thiểu số là p, kỳ vọng số bước passive trước loss dương đầu tiên là:
   `E[s] = (1 - p) / p`
   (tức khoảng **19 bước** ở tỷ lệ `95:5` và **99 bước** ở tỷ lệ `99:1`).
 - Ngược lại, một nghiệm tập trung học ranh giới cho lớp thiểu số nhưng có margin mỏng trên lớp đa số rất dễ bị ngắt chuỗi *passive* bởi các mẫu đa số dày đặc, nên ít cơ hội tích lũy `s` cao.
 - Dưới `exp(s)`, chênh lệch ưu tiên tăng theo hàm mũ: các snapshot phù hợp lớp đa số có thể được ưu tiên mạnh hơn. Đây là cơ chế giả thuyết cần đo thêm, không phải hệ quả chắc chắn của mọi lựa chọn exp(s). Accuracy tổng thể, Minority Recall và Balanced Accuracy có thể đi theo các hướng khác nhau.
-- Kết hợp với **Voting-based Zeroing (VZ)**: thao tác đặt về `0` các tọa độ mà đa số tuyệt đối snapshot đều bằng `0` có thể xóa bỏ các đặc trưng hiếm chỉ xuất hiện ở lớp thiểu số, làm giảm thêm Minority Recall khi lớp thiểu số thưa (đặc biệt trên `sst2` và `FSOL`).
+- Kết hợp với **Voting-based Zeroing (VZ)**: thao tác đặt về `0` các tọa độ mà đa số tuyệt đối snapshot đều bằng `0` có thể loại các tọa độ chỉ được giữ ở thiểu số snapshot. Giả thuyết cần kiểm tra là các tọa độ đó hữu ích cho lớp hiếm; kết quả hiện có chưa xác định được từng feature bị loại. Quan sát recall giảm cùng sparsity tăng được trình bày ở Suite 1.
 
 ### 1.2. Vi phạm giả định i.i.d. trên luồng gom cụm theo lớp (`class_clustered`)
 
 Các cận bảo đảm lý thuyết (Theorems 1–4) đặt trên giả định các mẫu đến **độc lập và cùng phân phối (i.i.d.)** [1, Section 3.2, Appendix A]. Khi luồng dữ liệu có tính tương quan theo thời gian — cụ thể trong kịch bản `class_clustered` gồm các khối thuần một lớp nối tiếp (`majority -> minority -> majority -> minority`):
 
 - Trong các khối dài chỉ toàn mẫu lớp đa số, learner nhanh chóng thỏa mãn margin trên lớp đa số và tích lũy chuỗi *passive* nhân tạo cực dài (`mean_reservoir_survival` tăng vọt gấp nhiều lần so với `natural_iid`).
-- Reservoir bị khóa chặt bởi các snapshot chỉ học lớp đa số có `s` rất lớn. Ngay cả khi khối lớp thiểu số xuất hiện ở cuối luồng khiến `base` và `ema` cập nhật mạnh theo lớp thiểu số, ensemble của `WAT` vẫn bị chi phối bởi các snapshot đa số cũ trong reservoir, làm **Minority Recall** và **Balanced Accuracy** sụt nghiêm trọng (dù Accuracy tổng trên tập kiểm thử mất cân bằng như `w8a` trông vẫn rất cao `~97.2%`).
+- Kết quả phù hợp giả thuyết reservoir giữ các snapshot thiên về lớp đa số có survival lớn; chưa có can thiệp riêng để chứng minh cơ chế này là nguyên nhân duy nhất. Ngay cả khi khối lớp thiểu số xuất hiện ở cuối luồng khiến `base` và `ema` cập nhật mạnh theo lớp thiểu số, ensemble của `WAT` vẫn bị chi phối bởi các snapshot đa số cũ trong reservoir, làm **Minority Recall** và **Balanced Accuracy** sụt nghiêm trọng (dù Accuracy tổng trên tập kiểm thử mất cân bằng như `w8a` trông vẫn rất cao `~97.2%`).
 
 ### 1.3. Độ nhạy của chính sách chọn tham số Appendix B.2 trên tập test
 
 Appendix B.2 của bài báo chọn siêu tham số dựa trên **ROP trung bình cao nhất trong nhóm top `2.5%` final test accuracy** [1, Appendix B.2]. Cơ chế này:
 
 1. **Dùng chính tập test để chọn siêu tham số**, thay vì tách một tập validation độc lập trên phần dữ liệu huấn luyện.
-2. **Ưu tiên các cấu hình `Base` dao động mạnh (high ROP)** miễn là accuracy cuối nằm trong biên `2.5%`, dẫn đến khả năng chọn `Base` yếu hơn hoặc thiên lệch theo độ lớn phân bố trên tập test, làm **phóng đại khoảng cách `WAT - Base`** so với đánh giá nghiêm ngặt trên validation riêng (`validation_only`).
+2. **Chọn cấu hình có ROP lớn nhất trong nhóm accuracy tốt**, theo mô tả Appendix B.2. Nhóm kiểm tra cả cách diễn giải top 2.5% theo rank/ceil và theo biên top_acc−0.025. Chọn bằng test gây nguy cơ thiên lệch đánh giá. Suite 2 đo độ nhạy của khoảng cách WAT−Base theo từng policy, không chứng minh mọi cấu hình hoặc dataset đều bị phóng đại.
 
 ---
 
@@ -96,7 +96,7 @@ Các bảng dưới trích từ kết quả CSV nhóm tại [imbalance_grouped.c
 | `sst2` | `FSOL` | `imbalance_95_5` | `wat-standard-vz` | 61.35 ± 0.37 | 56.39 ± 0.31 | **13.84 ± 0.58** | 6.90 |
 
 **Nhận xét chính từ Suite 1:**
-- Trên `sst2` (tập kiểm thử cân bằng), khi chuyển sang luồng mất cân bằng `95:5`, `WAT-Standard` tụt **-10.71 điểm % Minority Recall** với PAC (`27.69% -> 16.98%`) và **-8.30 điểm %** với FSOL (`23.61% -> 15.31%`); bật **VZ** làm tụt thêm xuống `15.92%` (PAC) và `13.84%` (FSOL) trong khi độ thưa tăng lên `49.41%` và `64.00%` (chưa có phân tích theo từng feature để khẳng định các tọa độ bị xóa là đặc trưng riêng của lớp thiểu số).
+- Trên `sst2` (tập test tự nhiên giữ nguyên, gần cân bằng chứ không cố định đúng 50:50), trong cùng cấu hình train `95:5`, `WAT-Standard` thấp hơn Base **10.71 điểm % Minority Recall** với PAC (`27.69% -> 16.98%`) và **8.30 điểm %** với FSOL (`23.61% -> 15.31%`); bật **VZ** làm tụt thêm xuống `15.92%` (PAC) và `13.84%` (FSOL) trong khi độ thưa tăng lên `49.41%` và `64.00%` (chưa có phân tích theo từng feature để khẳng định các tọa độ bị xóa là đặc trưng riêng của lớp thiểu số).
 - Trên `w8a` `imbalance_95_5` và `99:1`, `WAT` đạt Raw Accuracy nhỉnh hơn hoặc ngang `Base`, nhưng **Balanced Accuracy và Minority Recall đều thấp hơn `Base`/`EMA`** (`FSOL` `99:1`: BalAcc `73.09% -> 70.25%`, MinRecall `46.68% -> 40.86%`).
 - Trên `w8a` `class_clustered`, `mean_reservoir_survival` của `WAT-Standard` tăng từ `12.40` (`natural_iid`) lên `30.73` (PAC) và từ `26.37` lên `120.88` (FSOL); dự đoán nghiêng về lớp đa số tới `99.65%–99.71%` số mẫu test, kéo Minority Recall từ `~98.5%` (`Base`/`EMA` sau khối cuối) xuống chỉ còn **`7.64%–9.92%`**.
 
@@ -117,7 +117,7 @@ Các bảng dưới trích từ kết quả CSV nhóm tại [imbalance_grouped.c
 | `w8a` | `FSOL` | `appendix_b2_band_0.025` | **95.87** | 98.10 | **+2.23 ± 0.67** | **-3.24 ± 2.85** | **-9.07 ± 6.55** |
 
 **Nhận xét chính từ Suite 2:**
-- Trên `sst2`, luật biên `top_acc - 0.025` của Appendix B.2 chọn cấu hình `Base` có accuracy thấp hơn khoảng `1.8–2.2` điểm % so với `validation_only`, qua đó **làm khoảng cách đo được lớn hơn trong thử nghiệm này `Δ(WAT - Base)` từ `+0.91..+1.14 pp` lên `+2.62..+2.82 pp`** (gấp ~2.5–3 lần).
+- Trên `sst2`, policy biên `top_acc - 0.025` nhóm thử để đối chiếu cách diễn giải Appendix B.2 chọn cấu hình `Base` có accuracy thấp hơn khoảng `1.8–2.2` điểm % so với `validation_only`, qua đó **làm khoảng cách đo được lớn hơn trong thử nghiệm này `Δ(WAT - Base)` từ `+0.91..+1.14 pp` lên `+2.62..+2.82 pp`** (gấp ~2.5–3 lần).
 - Trên `w8a`, chính sách `appendix_b2_band_0.025` với `FSOL` cho mức tăng raw accuracy lớn hơn trong phép so sánh này (`+2.23 pp` Raw Accuracy), nhưng thực chất **làm Balanced Accuracy giảm `-3.24 pp` và Minority Recall giảm `-9.07 pp`**.
 
 ### 3.3. Biểu đồ & Tái tạo
